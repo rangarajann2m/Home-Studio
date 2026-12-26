@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Studio · Design Workspace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b22;color:#e8efee;font:14px/1.45 system-ui,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;color:inherit}header{height:68px;background:#17272e;border-bottom:1px solid #33454d;display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:10px}.brand{display:flex;align-items:center;gap:12px}.logo{background:#bce4a0;color:#203b2a;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:25px}.brand b{font-size:21px;letter-spacing:-.8px}.muted{color:#a4b8be;font-size:12px}.headerActions,.row,.toolbar,.tabs,.switch{display:flex;align-items:center;gap:7px;flex-wrap:wrap}button,.btn{border:1px solid #40565e;border-radius:8px;padding:8px 11px;background:#23353d;font-weight:550;font-size:12px}button:hover{background:#30464e}button.active,.primary{background:#bce4a0;color:#193121;border-color:#bce4a0}button:disabled{opacity:.45;cursor:default}.layout{display:grid;grid-template-columns:290px minmax(0,1fr);height:calc(100dvh - 68px);min-height:580px}aside{padding:16px;overflow:auto;background:#17272e;border-right:1px solid #33454d}.stage{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;background:#dce5dc}.stageHead{background:#203139;color:#e7efea;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.stageBody{position:relative;flex:1;min-height:340px;background:radial-gradient(ellipse at 45% 35%,#eef1e8,#b7c8ba);overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#plan{background:#edf2eb}h2{font-size:17px;margin:0 0 8px}h3{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#a4b8be;margin:18px 0 8px}p{margin:0}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:14px 0}.tabs button{padding:8px 4px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field{display:flex;flex-direction:column;gap:4px;color:#b8c9ce;font-size:12px;margin-bottom:8px}input,select{min-width:0;width:100%;background:#101e25;color:#e8efee;border:1px solid #40555d;border-radius:7px;padding:8px}input[type=checkbox]{width:auto;accent-color:#bce4a0}input[type=range]{padding:0;accent-color:#bce4a0}input[type=color]{padding:3px;height:42px;cursor:pointer}.check{display:flex;align-items:center;gap:6px;font-size:12px}.panel{border:1px solid #344951;border-radius:10px;padding:10px;margin:9px 0;background:#1c2e36}.note{font-size:11px;color:#b8c7bd;background:#253730;border:1px solid #405449;border-radius:9px;padding:10px;margin:12px 0}.floorList{display:grid;gap:4px;max-height:180px;overflow:auto}.floorList button{text-align:left;display:flex;justify-content:space-between}.floorList small{opacity:.75}.full{width:100%}.toolBar{padding:9px 14px;background:#d0dbd1;display:flex;gap:5px;flex-wrap:wrap;color:#24372c}.toolBar button{background:#f0f4ec;border-color:#aab9ac;color:#263a2e}.toolBar button.active{background:#284536;color:white}.status{position:absolute;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:end;pointer-events:none;gap:8px}.pill{background:#21352dea;color:#eef5e8;border-radius:10px;padding:8px 12px;font-size:12px}.pill b{color:#c4e6a8}.help{background:#edf3e9c9;color:#34493d;border-radius:8px;padding:6px 9px;font-size:11px;text-align:right}.swatches{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-height:220px;overflow:auto;padding:3px}.swatches button{height:27px;padding:0;border:1px solid #8d9a96;border-radius:5px}.swatches button.active{outline:2px solid #bce4a0;outline-offset:1px}.sample{height:28px;border:1px solid #60736f;border-radius:6px}.metric{font-size:22px;color:#c6e7aa;font-weight:650}.metricRow{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #344951;font-size:12px}.metricRow b{text-align:right}.hidden,[hidden]{display:none!important}#error{position:absolute;top:20%;left:10%;right:10%;background:#203139;color:white;padding:16px;border-radius:10px}.legend{font-size:11px;color:#a4b8be}.sectionTitle{display:flex;justify-content:space-between;align-items:center}.danger{color:#ffb9a8}.inline{display:flex;gap:6px;align-items:center}.inline input{flex:1}details summary{cursor:pointer;color:#c4d4d2;font-size:12px} @media(max-width:760px){header{height:auto;min-height:60px;padding:9px 12px}.brand b{font-size:16px}.brand .muted{display:none}.layout{height:auto;min-height:0;grid-template-columns:1fr}.stage{grid-row:1;height:58vh;min-height:360px}aside{overflow:visible}.help{display:none}.headerActions button{padding:6px}.logo{width:30px;height:30px}}
+
+.homeScreen,.setupScreen{position:fixed;inset:0;z-index:10;overflow:auto}
+.homeScreen{background:radial-gradient(ellipse at 75% 12%,#294339,#14252b 58%,#101b22);display:flex;flex-direction:column}
+.homeNav{display:flex;align-items:center;justify-content:space-between;padding:20px clamp(18px,5vw,80px);border-bottom:1px solid #344840}
+.homeMain{width:min(1000px,92%);margin:auto;padding:38px 0 50px}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#bce4a0;font-weight:700}
+.homeMain h1{font-size:clamp(34px,6vw,66px);letter-spacing:-.055em;line-height:1.05;margin:10px 0 14px}
+.homeMain>p{color:#afc1bf;font-size:16px;max-width:600px}
+.homeCards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.homeCard{padding:0;text-align:left;background:#1c3035;border:1px solid #40574e;border-radius:18px;overflow:hidden;transition:transform .15s,border-color .15s;font-weight:400}
+.homeCard:hover{transform:translateY(-3px);border-color:#bce4a0;background:#233a3d}
+.cardArt{height:clamp(125px,20vw,210px);background-color:#253d3c;background-image:linear-gradient(#8ca69b20 1px,transparent 1px),linear-gradient(90deg,#8ca69b20 1px,transparent 1px);background-size:20px 20px;display:grid;place-items:center;border-bottom:1px solid #40574e}
+.cardArt svg{width:80%;height:85%;max-height:170px}
+.cardBody{padding:19px 20px 21px}.cardBody strong{display:block;font-size:21px;letter-spacing:-.5px;color:#eff6ed}.cardBody p{font-size:13px;color:#b2c5c0;margin:6px 0 12px}.cardGo{color:#c3e6a5;font-size:12px;font-weight:650}
+.setupScreen{z-index:20;background:#081416c9;display:grid;place-items:center;padding:16px}
+.setupBox{width:min(1080px,100%);max-height:94dvh;overflow:auto;background:#192b32;border:1px solid #435a60;border-radius:16px;padding:20px;box-shadow:0 15px 60px #0005}
+.setupBox h2{font-size:23px;margin:0}.setupBox .fields{margin-top:12px}
+#refPreview{position:relative;height:clamp(240px,53vh,650px);background:#101e25;border:1px solid #40555d;border-radius:10px;overflow:hidden;margin:10px 0}
+#refCanvas{cursor:crosshair;touch-action:manipulation}
+.setupActions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap}
+kbd{font:11px system-ui;background:#132329;border:1px solid #49615e;border-radius:4px;padding:2px 5px}
+@media(max-width:650px){.homeCards{grid-template-columns:1fr;gap:12px}.homeMain{padding:24px 0}.cardArt{height:100px}.homeNav{padding:12px}.setupBox{padding:13px}}
+</style></head><body>
+<section id="homeScreen" class="homeScreen">
+<div class="homeNav"><div class="brand"><div class="logo">⌂</div><div><b>Home Studio</b><div class="muted">Building design workspace</div></div></div><div class="row"><button id="homeOpen">Open saved project</button><button id="resume" class="primary" hidden>Resume design</button></div></div>
+<div class="homeMain"><div class="eyebrow">Design workspace</div><h1>Start your house design.</h1>
+<p>Choose a floor plan image to turn into an editable layout, or draw your own plan from an empty grid.</p>
+<div class="homeCards">
+<button id="refStart" class="homeCard"><div class="cardArt"><svg viewBox="0 0 220 130" fill="none" stroke="#bce4a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="36" y="14" width="120" height="101" rx="4"/><path d="M43 91l31-32 24 23 18-17 33 31"/><circle cx="116" cy="38" r="9"/><path d="M175 77v38m-15-15 15 15 15-15" stroke="#e4d4af"/></svg></div>
+<div class="cardBody"><strong>1. Upload reference 2D image</strong><p>Import a plan, mark its corners and detect straight walls for editing.</p><span class="cardGo">Choose image →</span></div></button>
+<button id="newStart" class="homeCard"><div class="cardArt"><svg viewBox="0 0 220 130" fill="none" stroke="#bce4a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M42 19h135v94H42z M42 58h59m22 0h54 M101 19v39 M112 58v55 M42 92h45"/><path d="M87 92h13 M112 83h24" stroke-dasharray="4 5"/><path d="M160 36h23m-11-11v22" stroke="#e4d4af" stroke-width="4"/></svg></div>
+<div class="cardBody"><strong>2. Create a new design</strong><p>Start with a blank 2D grid. Draw walls, add doors and windows, then view in 3D.</p><span class="cardGo">Start from scratch →</span></div></button>
+</div><p class="muted" style="margin-top:20px">Local workspace · Save your project to keep a copy.</p></div>
+<input id="referenceFile" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" hidden>
+</section>
+<section id="setupScreen" class="setupScreen" role="dialog" aria-modal="true" aria-labelledby="setupTitle" hidden>
+<div class="setupBox"><div class="sectionTitle"><h2 id="setupTitle">New design</h2><button id="cancelSetup">Close</button></div>
+<p class="muted" id="setupDescription"></p>
+<div class="fields"><label class="field">Width (ft)<input id="setupWidth" type="number" min="5" max="200" step=".5" value="17.5"></label><label class="field">Length (ft)<input id="setupLength" type="number" min="5" max="300" step=".5" value="30"></label></div>
+<div id="referenceSetup" hidden>
+<div id="refPreview"><canvas id="refCanvas"></canvas></div>
+<div class="row"><button id="autoAlign" class="primary">Auto align plan</button><button id="markCorners">Mark 4 corners</button><button id="fullImage">Use full image</button><button id="rotateRef">Rotate 90°</button></div>
+<p id="cornerHint" class="muted">For a tilted photo, mark the plan corners in order. Top-left, top-right, bottom-right, bottom-left.</p>
+<div class="fields"><label class="field">Wall colour detection<select id="detectMode"><option value="auto">Auto</option><option value="red">Red lines</option><option value="dark">Dark lines</option></select></label><label class="field">Min wall length (ft)<input id="minWall" type="number" min="1" max="50" step=".5" value="3"></label></div>
+<button id="detect" class="full">Detect walls</button>
+<label class="check"><input type="checkbox" id="suggestGaps" checked>Suggest gaps as openings for review</label>
+<div id="reviewTools" class="row" hidden>
+<button id="zoomOut">−</button><button id="zoomIn">+</button><button id="fitPreview">Fit</button>
+<button data-review="select" class="primary">Edit endpoints</button><button data-review="add">Add wall</button><button data-review="pan">Pan</button>
+<button id="deleteDetected" disabled>Delete selected</button><button id="fillGaps" disabled>Fill gaps</button><button id="confirmDoor" disabled>Use gaps as doors</button><button id="confirmWindow" disabled>Use gaps as windows</button>
+<button id="reviewUndo" disabled>Undo edit</button><button id="reviewRedo" disabled>Redo edit</button>
+</div>
+<div id="wallMeasure" class="fields" hidden>
+<label class="field">Start X (ft)<input id="rx1" type="number" step=".1"></label><label class="field">Start Z (ft)<input id="rz1" type="number" step=".1"></label>
+<label class="field">End X (ft)<input id="rx2" type="number" step=".1"></label><label class="field">End Z (ft)<input id="rz2" type="number" step=".1"></label>
+</div>
+<p class="muted" id="detectStatus" role="status">Check the dimensions and image corners before detection.</p>
+<p class="muted">Green lines show detected walls. Orange dashed sections are uncertain gaps. Select a wall and confirm doors or windows where appropriate. Unconfirmed gaps become solid walls. Drag endpoints or enter measured coordinates to correct the layout.</p>
+</div>
+<p id="setupError" class="muted" role="status"></p>
+<div class="setupActions"><button id="createProject" class="primary">Create design</button></div>
+</div></section>
+<header><div class="brand"><div class="logo">⌂</div><div><b>Home Studio Pro</b><div class="muted">Building design workspace</div></div></div><div class="headerActions"><button id="goHome">Home</button><button id="undo" title="Undo (Ctrl+Z)">↶ Undo</button><button id="redo" title="Redo (Ctrl+Y)">↷ Redo</button><button id="open">Open</button><button id="save" class="primary">Save project ↓</button><input id="file" type="file" accept=".json,application/json" hidden></div></header>
+<main class="layout">
+<aside>
+<div class="sectionTitle"><h2>Building</h2><span id="count" class="muted"></span></div>
+<div class="fields"><label class="field">Width (ft)<input id="width" type="number" min="5" max="200" step=".5" value="17.5"></label><label class="field">Length (ft)<input id="length" type="number" min="5" max="300" step=".5" value="30"></label></div>
+<div class="sectionTitle"><h3>Floors</h3><span class="muted">Max 50</span></div>
+<div class="inline"><select id="addMode" aria-label="New floor type"><option value="copy">Copy current floor</option><option value="blank">Blank floor</option></select><button id="add" class="primary">+ Add</button></div>
+<div class="floorList" id="floorList"></div>
+<div class="row"><button id="remove" class="danger">Remove floor</button></div>
+<div class="tabs"><button data-tab="plan" class="active">Layout</button><button data-tab="paint">Paint</button><button data-tab="materials">Materials</button></div>
+<section id="tab-plan">
+<h2>Floor layout</h2>
+<label class="field">Floor name<input id="floorName" maxlength="35"></label>
+<div class="fields"><label class="field">Wall height (ft)<input id="height" type="number" min="6" max="20" step=".5"></label><label class="field">Wall width (in)<input id="thickness" type="number" min="2" max="24" step=".5"></label></div>
+<h3>Draw inside 2D</h3><p class="muted">Choose Wall, then click two points. Lines snap horizontally or vertically.</p>
+<div class="row" id="tools"><button data-tool="select" class="active">Select</button><button data-tool="wall">Wall</button><button data-tool="door">Door</button><button data-tool="window">Window</button><button data-tool="erase">Erase</button></div>
+<label class="field">Grid spacing (ft)<select id="grid"><option value=".5">0.5 ft</option><option value="1">1 ft</option><option value="2">2 ft</option></select></label>
+<label class="field">Opening width (ft)<input id="opening" type="number" min="1" max="12" step=".5" value="3"></label>
+<div class="panel"><div class="muted" id="selection">Select a wall or room.</div><div id="openingList" class="muted"></div><label class="check" id="masonryField" hidden><input id="masonry" type="checkbox">Count wall as masonry</label><label class="field" id="roomField" hidden>Room name<input id="roomName" maxlength="30"></label></div>
+<h3>Plan image underlay</h3><button id="uploadPlan" class="full">Upload 2D image</button><input id="imageFile" type="file" accept="image/*" hidden>
+<label class="field">Opacity<input id="opacity" type="range" min="0" max="100" value="55"></label>
+<div class="row"><label class="check"><input id="fitImage" type="checkbox" checked>Fit to footprint</label><button id="clearImage">Remove</button></div>
+</section>
+<section id="tab-paint" hidden>
+<h2>Wall paint</h2><p class="muted">Choose a colour, then select a wall in 2D or 3D. Paint one face or all walls facing a room.</p>
+<label class="field">Apply to<select id="paintScope"><option value="face">One wall face</option><option value="room">All walls facing room</option></select></label>
+<div class="panel"><div id="sample" class="sample"></div><div class="fields"><label class="field">Colour picker<input id="color" type="color" value="#d8b890"></label><label class="field">Hex code<input id="hex" value="#d8b890" maxlength="7"></label></div></div>
+<h3>Colour library</h3><input id="colorSearch" placeholder="Search colour names or hex"><p class="legend">Named colours · picker supports all 24-bit RGB colours.</p>
+<div id="swatches" class="swatches"></div>
+<div class="panel"><p id="paintTarget" class="muted">Select a wall face or room.</p><button id="applyPaint" class="primary full">Apply selected colour</button></div>
+</section>
+<section id="tab-materials" hidden>
+<h2>Material quantities</h2><p class="muted">Estimates for the selected floor. Enter project specifications and engineer quantities.</p>
+<h3>Brick size · inches</h3>
+<div class="fields"><label class="field">Length<input id="brickL" type="number" min="1" max="30" step=".1" value="9"></label><label class="field">Width<input id="brickW" type="number" min="1" max="20" step=".1" value="4.5"></label><label class="field">Height<input id="brickH" type="number" min="1" max="20" step=".1" value="3"></label><label class="field">Joint (in)<input id="joint" type="number" min="0" max="2" step=".05" value=".4"></label></div>
+<label class="field">Brick waste (%)<input id="waste" type="number" min="0" max="50" value="5"></label>
+<h3>Engineer quantities · this floor</h3>
+<label class="field">RCC concrete (m³)<input id="rcc" type="number" min="0" step=".1" placeholder="Enter BOQ volume"></label>
+<label class="field">Steel from bar schedule (kg)<input id="steel" type="number" min="0" step=".1" placeholder="Enter BBS weight"></label>
+<label class="field">Cement in RCC (kg/m³)<input id="rccRate" type="number" min="0" step="1" placeholder="Mix design value"></label>
+<label class="field">Cement in mortar (kg/m³)<input id="mortarRate" type="number" min="0" step="1" placeholder="Specified mix value"></label>
+<label class="field">Cement bag (kg)<input id="bag" type="number" min="1" max="100" value="50"></label>
+<div id="quantities" class="panel"></div><div id="buildingQuantities" class="panel"></div><div class="note">Brick counts use wall volume and nominal brick size. Wall intersections, bond patterns and site losses can change actual quantities. RCC and steel require an engineered design and bar bending schedule. Foundations, beams, columns and slabs must be included in the entered BOQ. Plaster and other works are excluded.</div>
+</section>
+<div class="note">Concept planning only. Floor stacking does not establish structural feasibility. For real construction, especially high-rise buildings, obtain a site-specific design from a qualified structural engineer.</div>
+<p id="notice" class="muted" role="status"></p>
+</aside>
+<section class="stage">
+<div class="stageHead"><div class="toolbar" id="views"><button data-view="2d">2D editor</button><button data-view="3d" class="active">3D view</button><button data-view="stack">Building</button></div><div class="row"><label class="check"><input type="checkbox" id="furnish" checked>Furniture</label><label class="check"><input type="checkbox" id="cut" checked>Cutaway</label><button id="resetView">Reset view</button><button id="export">Save image</button></div></div>
+<div class="toolBar" id="planTools" hidden><button data-tool="select" class="active">Select</button><button data-tool="wall">Draw wall</button><button data-tool="door">Add door</button><button data-tool="window">Add window</button><button data-tool="erase">Erase</button><span class="muted" id="drawHint"></span></div>
+<div class="stageBody" id="stage"><canvas id="glCanvas"></canvas><canvas id="plan" hidden></canvas><div class="status"><div class="pill" id="stats"></div><div class="help" id="help">Drag to orbit · Scroll to zoom<br>Right drag to pan · Click to select</div></div><div id="error" hidden>WebGL is unavailable. The 2D editor still works. Enable browser hardware acceleration for 3D.</div></div>
+</section></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const num=(id,def,lo,hi)=>{let v=parseFloat($(id).value);return Number.isFinite(v)?clamp(v,lo,hi):def};
+let width=17.5,length=30,current=0,view='3d',tab='plan',tool='select',pending=null,chosen=null,paint='#d8b890',yaw=.72,pitch=.82,zoom=1,pan=[0,0,0],history=[],redoHistory=[],nextId=1,images=new Map(),roomCache=new WeakMap(),matrix=null,mesh=[],pickFaces=[],planTransform=null;
+const materialIds=['brickL','brickW','brickH','joint','waste','bag'];
+const floorMaterial=['rcc','steel','rccRate','mortarRate'];
+function wall(x,z,X,Z,open=[]){return {id:nextId++,x,z,X,Z,open,colors:['#e4d8bf','#e4d8bf']}}
+function makeFloor(copy=null){
+ if(copy){let f=JSON.parse(JSON.stringify(copy));f.walls.forEach(w=>w.id=nextId++);f.name='Floor '+floors.length;return f}
+ return {name:'Floor '+floors.length,height:10,thickness:6,walls:[],names:{},materials:{},image:null};
+}
+let floors=[];
+let f=makeFloor();f.name='Ground floor';floors.push(f);
+const floor=()=>floors[current];
+function capture(){
+ let settings={};for(let id of materialIds)settings[id]=$(id).value;
+ return JSON.stringify({width,length,current,floors,nextId,settings});
+}
+function updateHistoryButtons(){
+ $('undo').disabled=!history.length;$('redo').disabled=!redoHistory.length;
+}
+function pushHistory(state){
+ history.push(state);if(history.length>25)history.shift();redoHistory=[];updateHistoryButtons();
+}
+function snapshot(){pushHistory(capture())}
+function restoreState(raw){
+ let s=JSON.parse(raw);width=s.width;length=s.length;current=s.current;floors=s.floors;nextId=s.nextId;
+ for(let id of materialIds)if(s.settings?.[id]!==undefined)$(id).value=s.settings[id];
+ for(let id of materialIds)materialPrevious[id]=$(id).value;
+ chosen=null;pending=null;invalidate();sync();draw();updateHistoryButtons();
+}
+function undoEdit(){
+ if(!history.length)return;redoHistory.push(capture());restoreState(history.pop());notice('Change undone.');
+}
+function redoEdit(){
+ if(!redoHistory.length)return;history.push(capture());restoreState(redoHistory.pop());notice('Change redone.');
+}
+function invalidate(){roomCache=new WeakMap()}
+function notice(s){$('notice').textContent=s}
+function changed(){invalidate();pending=null;sync();draw()}
+function addOpening(w,t,typ,sz){let len=Math.hypot(w.X-w.x,w.Z-w.z);if(len<sz+.2)return false;let half=sz/(2*len);t=clamp(t,half,1-half);if(w.open.some(o=>Math.abs(o.t-t)<(o.w+sz)/(2*len)+.01))return false;w.open.push({t,w:sz,type:typ});return true}
+function roomsFor(fl){
+ if(roomCache.has(fl))return roomCache.get(fl);
+ let step=.5,nx=Math.ceil(width/step),nz=Math.ceil(length/step),N=nx*nz;
+ let right=new Uint8Array(N),down=new Uint8Array(N),ids=new Int32Array(N);ids.fill(-1);
+ // Each wall blocks adjacency across its centre line, including door openings.
+ for(let w of fl.walls){
+ if(Math.abs(w.x-w.X)<.001){let gx=Math.round(w.x/step)-1;for(let z=0;z<nz;z++){let mid=(z+.5)*step;if(gx>=0&&gx<nx-1&&mid>=Math.min(w.z,w.Z)&&mid<Math.max(w.z,w.Z))right[z*nx+gx]=1}}
+ else{let gz=Math.round(w.z/step)-1;for(let x=0;x<nx;x++){let mid=(x+.5)*step;if(gz>=0&&gz<nz-1&&mid>=Math.min(w.x,w.X)&&mid<Math.max(w.x,w.X))down[gz*nx+x]=1}}
+ }
+ let regions=[],queue=new Int32Array(N);
+ for(let i=0;i<N;i++)if(ids[i]===-1){
+ let id=regions.length,head=0,tail=0,sx=0,sz=0,cells=[];queue[tail++]=i;ids[i]=id;
+ while(head<tail){let k=queue[head++],x=k%nx,z=Math.floor(k/nx);cells.push(k);sx+=(x+.5)*step;sz+=(z+.5)*step;
+ let visit=j=>{if(ids[j]===-1){ids[j]=id;queue[tail++]=j}};
+ if(x>0&&!right[k-1])visit(k-1);if(x<nx-1&&!right[k])visit(k+1);
+ if(z>0&&!down[k-nx])visit(k-nx);if(z<nz-1&&!down[k])visit(k+nx);
+ }
+ let first=cells[0],key=(first%nx*step)+','+(Math.floor(first/nx)*step);
+ let center=[sx/tail,sz/tail];let best=cells.reduce((a,b)=>{let dist=k=>Math.hypot((k%nx+.5)*step-center[0],(Math.floor(k/nx)+.5)*step-center[1]);return dist(a)<dist(b)?a:b});
+ regions.push({id,key,name:fl.names[key]||'Room '+(id+1),cells,area:tail*step*step,center:[(best%nx+.5)*step,(Math.floor(best/nx)+.5)*step]});
+ }
+ let result={nx,nz,step,ids,regions};roomCache.set(fl,result);return result;
+}
+function regionAt(x,z,fl=floor()){
+ let r=roomsFor(fl),i=Math.floor(x/r.step),j=Math.floor(z/r.step);
+ if(i<0||j<0||i>=r.nx||j>=r.nz)return null;
+ return r.regions[r.ids[j*r.nx+i]];
+}
+function wallSides(w,fl=floor()){
+ let x=(w.x+w.X)/2,z=(w.z+w.Z)/2,vertical=w.x===w.X;
+ return vertical?[regionAt(x-.3,z,fl),regionAt(x+.3,z,fl)]:[regionAt(x,z-.3,fl),regionAt(x,z+.3,fl)];
+}
+function nearestWall(x,z){
+ let best=null,dist=Infinity;
+ for(let w of floor().walls){let dx=w.X-w.x,dz=w.Z-w.z,t=clamp(((x-w.x)*dx+(z-w.z)*dz)/(dx*dx+dz*dz),0,1),d=Math.hypot(x-w.x-t*dx,z-w.z-t*dz);
+ if(d<dist){dist=d;best={w,t,side:w.x===w.X?(x<w.x?0:1):(z<w.z?0:1),dist:d}}}
+ return best;
+}
+// WebGL renderer
+const gc=$('glCanvas'),pc=$('plan'),ctx=pc.getContext('2d');
+const gl=gc.getContext('webgl',{antialias:true,preserveDrawingBuffer:true,alpha:true});
+let prog,buffer,uniform,vertices=[];
+if(gl){
+ const vs=`attribute vec3 p;attribute vec3 n;attribute vec3 c;uniform mat4 m;varying vec3 color;void main(){float l=0.68+0.26*max(dot(n,normalize(vec3(-0.5,1.0,0.7))),0.0)+0.06*max(dot(n,vec3(0.0,0.0,1.0)),0.0);color=c*l;gl_Position=m*vec4(p,1.0);}`;
+ const fs=`precision mediump float;varying vec3 color;void main(){gl_FragColor=vec4(color,1.0);}`;
+ function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+ prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);gl.useProgram(prog);
+ buffer=gl.createBuffer();uniform=gl.getUniformLocation(prog,'m');gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+ for(let [n,o] of [['p',0],['n',12],['c',24]]){let a=gl.getAttribLocation(prog,n);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,36,o)}
+}else $('error').hidden=false;
+function rgb(c){return [parseInt(c.slice(1,3),16)/255,parseInt(c.slice(3,5),16)/255,parseInt(c.slice(5,7),16)/255]}
+function box(x,y,z,a,b,d,col,side0=null,side1=null,vertical=false){
+ if(a<=0||b<=0||d<=0)return;
+ let X=x+a,Y=y+b,Z=z+d;
+ let faces=[
+ [[[x,y,z],[x,Y,z],[X,Y,z],[X,y,z]],[0,0,-1],!vertical&&side0?side0:col],
+ [[[X,y,Z],[X,Y,Z],[x,Y,Z],[x,y,Z]],[0,0,1],!vertical&&side1?side1:col],
+ [[[x,y,Z],[x,Y,Z],[x,Y,z],[x,y,z]],[-1,0,0],vertical&&side0?side0:col],
+ [[[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]],[1,0,0],vertical&&side1?side1:col],
+ [[[x,Y,z],[x,Y,Z],[X,Y,Z],[X,Y,z]],[0,1,0],col],
+ [[[x,y,Z],[x,y,z],[X,y,z],[X,y,Z]],[0,-1,0],col]];
+ for(let [v,n,c] of faces){let r=rgb(c);for(let i of [0,1,2,0,2,3])vertices.push(...v[i],...n,...r)}
+}
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{let l=Math.hypot(...a)||1;return a.map(v=>v/l)};
+function look(eye,at,up){let z=norm(sub(eye,at)),x=norm(cross(up,z)),y=cross(z,x);return [x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1]}
+function mul(a,b){let o=new Array(16).fill(0);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o}
+function project(p){let q=[0,0,0,0];for(let r=0;r<4;r++)for(let k=0;k<4;k++)q[r]+=matrix[k*4+r]*[...p,1][k];return [q[0]/q[3],q[1]/q[3],q[2]/q[3]]}
+function drawWall(w,y,h,fl,idx){
+ let vertical=w.x===w.X,len=Math.hypot(w.X-w.x,w.Z-w.z),t=fl.thickness/12;
+ if(!len)return;
+ const part=(s,e,b,hh,col,faces=true)=>{
+ if(faces&&w.paints?.length){
+ let cuts=[s,e];for(let p of w.paints){for(let q of [p.start*len,p.end*len])if(q>s&&q<e)cuts.push(q)}
+ cuts.sort((a,b)=>a-b);
+ for(let k=0;k<cuts.length-1;k++)piece(cuts[k],cuts[k+1],b,hh,col,true);
+ return;
+ }
+ piece(s,e,b,hh,col,faces);
+ };
+ const piece=(s,e,b,hh,col,faces=true)=>{
+ if(e<=s||hh<=0)return;
+ let x=vertical?w.x-t/2:w.x+s,z=vertical?w.z+s:w.z-t/2;
+ box(x,y+b,z,vertical?t:e-s,hh,vertical?e-s:t,col,faces?faceColor(w,0,(s+e)/2/len):null,faces?faceColor(w,1,(s+e)/2/len):null,vertical);
+ };
+ let ops=[...w.open].sort((a,b)=>a.t-b.t),pos=0;
+ for(let o of ops){
+ let s=clamp(o.t*len-o.w/2,0,len),e=clamp(o.t*len+o.w/2,0,len);if(s<pos||e<=s)continue;
+ part(pos,s,0,h,w.colors[0]);
+ if(o.type==='door'){let dh=Math.min(h,7);part(s,e,dh,h-dh,w.colors[0])}
+ else{let sill=Math.min(3,h*.42),top=Math.min(7,h*.88);part(s,e,0,sill,w.colors[0]);part(s,e,top,h-top,w.colors[0]);part(s,e,sill,top-sill,'#80abb3',false);part(s,Math.min(e,s+.1),sill,top-sill,'#526d70',false)}
+ pos=e;
+ }
+ part(pos,len,0,h,w.colors[0]);
+ if(chosen&&chosen.type==='wall'&&chosen.id===w.id&&idx===current){
+ let t2=t+.09;
+ if(vertical)box(w.x-t2/2,y+h+.01,w.z,t2,.08,len,'#b7e992');
+ else box(w.x,y+h+.01,w.z-t2/2,len,.08,t2,'#b7e992');
+ }
+ // Project the two paintable faces for click selection.
+ let a=w.x,b=w.z,A=w.X,B=w.Z;
+ for(let side=0;side<2;side++){
+ let off=(side?1:-1)*t/2,pts=vertical?[[a+off,y,b],[a+off,y,B],[a+off,y+h,B],[a+off,y+h,b]]:[[a,y,b+off],[A,y,b+off],[A,y+h,b+off],[a,y+h,b+off]];
+ pickFaces.push({pts,wall:w,side,idx});
+ }
+}
+// Optional illustrative furniture in named rooms, kept inside the detected region.
+function drawFurniture(fl,y){
+ let rr=roomsFor(fl);
+ for(let r of rr.regions){
+ let kind=r.name.toLowerCase(),bed=kind.includes('bedroom'),hall=kind==='hall';
+ if(!bed&&!hall)continue;
+ let [cx,cz]=r.center;
+ function fits(x,z,w,d){
+ for(let xx=x;xx<=x+w+.01;xx+=.4)for(let zz=z;zz<=z+d+.01;zz+=.4)
+ if(regionAt(xx,zz,fl)?.key!==r.key)return false;
+ return true;
+ }
+ if(bed){
+ let x=cx-2.75,z=cz-3.5;if(!fits(x-.25,z-.25,6,7.5))continue;
+ box(x,y,z,5.5,.85,7,'#896c51');
+ box(x,y+.85,z,5.5,.6,7,'#eae3d2');
+ box(x,y+.7,z,5.5,2.3,.3,'#8b7057');
+ box(x+.08,y+1.45,z+2.1,5.34,.16,4.8,'#77999b');
+ box(x+.3,y+1.45,z+.45,2.2,.4,1.35,'#f5efdf');
+ box(x+3,y+1.45,z+.45,2.2,.4,1.35,'#f5efdf');
+ }else{
+ let x=cx-2.5,z=cz-3;if(!fits(x-.2,z-.2,5.4,6.4))continue;
+ box(x,y,z,2.1,.7,6,'#776852');
+ box(x,y+.7,z,2.1,.8,6,'#82988a');
+ box(x,y+1.4,z,.4,.9,6,'#657c6d');
+ box(x+2.9,y,z+1.7,2,1.1,2.6,'#a68462');
+ }
+ }
+}
+function render3(){
+ if(!gl||view==='2d')return;
+ let rect=gc.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),cw=Math.max(1,Math.round(rect.width*dpr)),ch=Math.max(1,Math.round(rect.height*dpr));
+ if(gc.width!==cw||gc.height!==ch){gc.width=cw;gc.height=ch}
+ gl.viewport(0,0,cw,ch);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+ vertices=[];pickFaces=[];
+ let total=floors.reduce((s,f)=>s+f.height+.6,0),stack=view==='stack',base=0;
+ let pad=Math.max(width,length)*.25;
+ box(-pad,-.9,-pad,width+2*pad,.12,length+2*pad,'#a6b9a4');
+ // Limit the ground grid density on large sites.
+ let gs=Math.max(2,Math.ceil((width+length)/80));
+ for(let x=-pad;x<width+pad;x+=gs)box(x,-.775,-pad,.018,.006,length+2*pad,'#98ae99');
+ for(let z=-pad;z<length+pad;z+=gs)box(-pad,-.774,z,width+2*pad,.006,.018,'#98ae99');
+ floors.forEach((fl,i)=>{
+ let y=stack?base:0;base+=fl.height+.6;if(!stack&&i!==current)return;
+ box(-.12,y-.6,-.12,width+.24,.6,length+.24,'#aeb4a4');
+ box(0,y,0,width,.025,length,'#d7cdb5');
+ if(!stack&&chosen?.type==='room'){
+ let rr=roomsFor(fl),reg=rr.regions.find(r=>r.key===chosen.key);
+ if(reg)for(let z=0;z<rr.nz;z++){
+ let start=-1;
+ for(let x=0;x<=rr.nx;x++){
+ let hit=x<rr.nx&&rr.ids[z*rr.nx+x]===reg.id;
+ if(hit&&start<0)start=x;
+ if(!hit&&start>=0){let xx=start*rr.step,zz=z*rr.step;
+ box(xx,y+.026,zz,Math.min(width,x*rr.step)-xx,.004,Math.min(rr.step,length-zz),'#b8d2aa');start=-1}
+ }
+ }
+ }
+ if(!stack){
+ let step=2;for(let x=step;x<width;x+=step)box(x,y+.026,0,.015,.006,length,'#bbb5a4');
+ for(let z=step;z<length;z+=step)box(0,y+.026,z,width,.006,.015,'#bbb5a4');
+ }
+ let h=!stack&&$('cut').checked?Math.min(3.2,fl.height):fl.height;
+ for(let w of fl.walls)drawWall(w,y+.03,h,fl,i);
+ if(!stack&&$('furnish').checked)drawFurniture(fl,y+.035);
+ });
+ gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
+ let aspect=cw/ch,scale=Math.max(width,length,stack?total:0)*.72/zoom;if(aspect<1)scale/=aspect;
+ let cy=stack?total/2:floor().height*.18,at=[width/2+pan[0],cy+pan[2],length/2+pan[1]],r=Math.max(100,width,length,total*(stack?1:0))*3;
+ let eye=[at[0]+Math.sin(yaw)*Math.cos(pitch)*r,at[1]+Math.sin(pitch)*r,at[2]+Math.cos(yaw)*Math.cos(pitch)*r];
+ let v=look(eye,at,[0,1,0]),a=scale*aspect,far=r*4+total*4+1000;
+ let ortho=[1/a,0,0,0,0,1/scale,0,0,0,0,-2/far,0,0,0,-1,1];
+ matrix=mul(ortho,v);gl.uniformMatrix4fv(uniform,false,new Float32Array(matrix));gl.drawArrays(gl.TRIANGLES,0,vertices.length/9);
+}
+function inside(x,y,poly){let yes=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])yes=!yes}return yes}
+function pick3(e){
+ if(!matrix)return;
+ let r=gc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=1-(e.clientY-r.top)/r.height*2;
+ let hits=[];
+ for(let f of pickFaces){let p=f.pts.map(project);if(inside(x,y,p))hits.push({...f,depth:p.reduce((s,v)=>s+v[2],0)/4})}
+ hits.sort((a,b)=>a.depth-b.depth);
+ if(hits.length){let h=hits[0];if(view==='stack'){current=h.idx;chosen=null;setView('3d');sync();draw();return}
+ if(tab==='paint'&&$('paintScope').value==='room'){let reg=wallRegion(h.wall,h.side,.5,floor());chosen=reg?{type:'room',key:reg.key}:null}
+ else chosen={type:'wall',id:h.wall.id,side:h.side};selectInfo();draw();return}
+ // Intersect the projected floor plane to select a room.
+ if(view==='3d'){
+ let m=matrix,Y=.03,aa=m[0],bb=m[8],cc=m[1],dd=m[9],det=aa*dd-bb*cc;
+ if(Math.abs(det)>1e-8){let u=x-m[4]*Y-m[12],v=y-m[5]*Y-m[13],wx=(u*dd-bb*v)/det,wz=(aa*v-u*cc)/det;let reg=regionAt(wx,wz);if(reg){chosen=tab==='paint'&&$('paintScope').value==='face'?null:{type:'room',key:reg.key};selectInfo();draw()}}
+ }
+}
+function planSize(){
+ let r=pc.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),cw=Math.max(1,Math.round(r.width*dpr)),ch=Math.max(1,Math.round(r.height*dpr));
+ if(pc.width!==cw||pc.height!==ch){pc.width=cw;pc.height=ch}
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ let scale=Math.min((r.width-64)/width,(r.height-82)/length);
+ scale=Math.max(.1,scale);
+ planTransform={scale,ox:(r.width-width*scale)/2,oy:(r.height-length*scale)/2-10};
+ return [r.width,r.height];
+}
+function drawPlan(){
+ if(view!=='2d')return;
+ let [cw,ch]=planSize(),{scale:s,ox,oy}=planTransform,fl=floor(),X=x=>ox+x*s,Z=z=>oy+z*s;
+ ctx.clearRect(0,0,cw,ch);ctx.fillStyle='#e9efe7';ctx.fillRect(0,0,cw,ch);
+ ctx.fillStyle='#f9f8ef';ctx.fillRect(ox,oy,width*s,length*s);
+ if(fl.image){
+ let im=images.get(fl.image);
+ if(!im){im=new Image();images.set(fl.image,im);im.onload=()=>drawPlan();im.src=fl.image}
+ if(im.complete&&im.naturalWidth){ctx.save();ctx.globalAlpha=+$('opacity').value/100;
+ let w=width*s,h=length*s;if(!$('fitImage').checked){let f=Math.min(w/im.naturalWidth,h/im.naturalHeight);w=im.naturalWidth*f;h=im.naturalHeight*f}
+ ctx.drawImage(im,ox+(width*s-w)/2,oy+(length*s-h)/2,w,h);ctx.restore()}
+ }
+ let g=+$('grid').value;ctx.lineWidth=.6;ctx.strokeStyle='#bdcbbf';ctx.beginPath();
+ for(let x=0;x<=width+.001;x+=g){ctx.moveTo(X(x),oy);ctx.lineTo(X(x),Z(length))}
+ for(let z=0;z<=length+.001;z+=g){ctx.moveTo(ox,Z(z));ctx.lineTo(X(width),Z(z))}
+ ctx.stroke();ctx.strokeStyle='#86998b';ctx.lineWidth=1;ctx.strokeRect(ox,oy,width*s,length*s);
+ let rr=roomsFor(fl);
+ if(chosen?.type==='room'){
+ let reg=rr.regions.find(r=>r.key===chosen.key);if(reg){ctx.fillStyle='#78b99045';for(let k of reg.cells)ctx.fillRect(X(k%rr.nx*rr.step),Z(Math.floor(k/rr.nx)*rr.step),rr.step*s+.5,rr.step*s+.5)}
+ }
+ for(let w of fl.walls){
+ let selected=chosen?.type==='wall'&&chosen.id===w.id;
+ ctx.lineCap='butt';ctx.lineWidth=Math.max(2,fl.thickness/12*s);ctx.strokeStyle=selected?'#31905c':'#45574f';
+ ctx.beginPath();ctx.moveTo(X(w.x),Z(w.z));ctx.lineTo(X(w.X),Z(w.Z));ctx.stroke();
+ let len=Math.hypot(w.X-w.x,w.Z-w.z);
+ for(let side=0;side<2;side++){
+ let dx=w.X-w.x,dz=w.Z-w.z,off=(side?1:-1)*(fl.thickness/24+1/s);
+ let ax=w.x+(w.x===w.X?off:0),az=w.z+(w.x===w.X?0:off);
+ let spans=(w.paints||[]).filter(p=>p.side===side);
+ for(let p of spans){ctx.strokeStyle=p.color;ctx.lineWidth=Math.max(2,s*.1);ctx.beginPath();ctx.moveTo(X(ax+dx*p.start),Z(az+dz*p.start));ctx.lineTo(X(ax+dx*p.end),Z(az+dz*p.end));ctx.stroke()}
+ }
+ for(let o of w.open){
+ let t1=clamp(o.t-o.w/2/len,0,1),t2=clamp(o.t+o.w/2/len,0,1),dx=w.X-w.x,dz=w.Z-w.z;
+ ctx.strokeStyle=o.type==='door'?'#f9f8ef':'#75aab5';ctx.lineWidth=Math.max(3,fl.thickness/12*s+1);
+ ctx.beginPath();ctx.moveTo(X(w.x+dx*t1),Z(w.z+dz*t1));ctx.lineTo(X(w.x+dx*t2),Z(w.z+dz*t2));ctx.stroke();
+ if(o.type==='door'){
+ let ax=X(w.x+dx*t1),az=Z(w.z+dz*t1),ang=Math.atan2(dz,dx),r=o.w*s;
+ ctx.lineWidth=1;ctx.strokeStyle='#927b61';ctx.beginPath();ctx.moveTo(ax,az);ctx.lineTo(ax+Math.cos(ang+Math.PI/2)*r,az+Math.sin(ang+Math.PI/2)*r);ctx.stroke();
+ }
+ }
+ }
+ if(rr.regions.length<=24){
+ ctx.font='600 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+ for(let reg of rr.regions){let [x,z]=reg.center,txt=reg.name+' · '+reg.area.toFixed(0)+' ft²',tw=ctx.measureText(txt).width;
+ if(tw>width*s*.7)txt=reg.name;tw=ctx.measureText(txt).width;
+ ctx.fillStyle='#f8faf0e8';ctx.fillRect(X(x)-tw/2-4,Z(z)-9,tw+8,18);ctx.fillStyle='#30483a';ctx.fillText(txt,X(x),Z(z));}
+ }
+ ctx.fillStyle='#3c5143';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText(width+' ft',ox+width*s/2,oy-14);
+ ctx.save();ctx.translate(ox-16,oy+length*s/2);ctx.rotate(-Math.PI/2);ctx.fillText(length+' ft',0,0);ctx.restore();
+ if(pending){ctx.fillStyle='#2b8153';ctx.beginPath();ctx.arc(X(pending.x),Z(pending.z),5,0,Math.PI*2);ctx.fill()}
+}
+function planPoint(e){
+ let r=pc.getBoundingClientRect(),{scale:s,ox,oy}=planTransform;
+ let x=(e.clientX-r.left-ox)/s,z=(e.clientY-r.top-oy)/s,g=+$('grid').value;
+ return {x:clamp(Math.round(x/g)*g,0,width),z:clamp(Math.round(z/g)*g,0,length),rawX:x,rawZ:z};
+}
+pc.addEventListener('click',e=>{
+ if(!planTransform)return;
+ let p=planPoint(e);if(p.rawX<-.5||p.rawZ<-.5||p.rawX>width+.5||p.rawZ>length+.5)return;
+ let hit=nearestWall(p.rawX,p.rawZ),tol=Math.max(.4,8/planTransform.scale);
+ if(tool==='wall'){
+ if(!pending){pending={x:p.x,z:p.z};$('drawHint').textContent='Click the second endpoint';drawPlan();return}
+ let a=pending,b={x:p.x,z:p.z};if(Math.abs(b.x-a.x)>Math.abs(b.z-a.z))b.z=a.z;else b.x=a.x;
+ if(a.x===b.x&&a.z===b.z)return;
+ let x=Math.min(a.x,b.x),z=Math.min(a.z,b.z),X=Math.max(a.x,b.x),Z=Math.max(a.z,b.z);
+ if(floor().walls.some(w=>w.x===x&&w.z===z&&w.X===X&&w.Z===Z)){notice('Wall already exists.');pending=null;drawPlan();return}
+ snapshot();floor().walls.push(wall(x,z,X,Z));changed();return;
+ }
+ if(tool==='door'||tool==='window'){
+ if(!hit||hit.dist>tol){notice('Click near a wall to add an opening.');return}
+ let saved=capture();
+ if(!addOpening(hit.w,hit.t,tool,num('opening',3,1,12))){notice('Opening does not fit or overlaps another opening.');return}
+ pushHistory(saved);changed();return;
+ }
+ if(tool==='erase'){
+ if(hit&&hit.dist<=tol){snapshot();floor().walls=floor().walls.filter(w=>w.id!==hit.w.id);chosen=null;changed()}return;
+ }
+ if((tab==='paint'&&$('paintScope').value==='room')||!hit||hit.dist>tol){
+ let reg=regionAt(p.rawX,p.rawZ);chosen=reg?{type:'room',key:reg.key}:null;
+ }else chosen={type:'wall',id:hit.w.id,side:hit.side};
+ if(tab==='paint'&&$('paintScope').value==='face'&&chosen?.type!=='wall')chosen=null;
+ selectInfo();draw();
+});
+function selectInfo(){
+ let fl=floor(),text='Select a wall or room.',pt=text,reg=null,w=null;
+ if(chosen?.type==='wall'){w=fl.walls.find(w=>w.id===chosen.id);if(w){let len=Math.hypot(w.X-w.x,w.Z-w.z);text='Wall '+w.id+' · '+len.toFixed(1)+' ft · side '+(chosen.side+1);pt=text}}
+ if(chosen?.type==='room'){reg=roomsFor(fl).regions.find(r=>r.key===chosen.key);if(reg){text=reg.name+' · '+reg.area.toFixed(1)+' ft²';pt=text}}
+ $('selection').textContent=text;$('paintTarget').textContent=pt;
+ $('roomField').hidden=!reg;if(reg)$('roomName').value=reg.name;
+ $('applyPaint').disabled=$('paintScope').value==='face'?!w:!reg;
+ $('masonryField').hidden=!w;if(w)$('masonry').checked=w.masonry!==false;
+ let ol=$('openingList');ol.replaceChildren();
+ if(w)for(let [i,o] of w.open.entries()){
+ let row=document.createElement('div');row.className='inline';
+ let txt=document.createElement('span');txt.textContent=(o.suggested?'Suggested gap':o.type)+' · '+o.w.toFixed(1)+' ft';
+ let b=document.createElement('button');b.textContent=o.suggested?'Fill gap':'Remove';b.onclick=()=>{snapshot();w.open.splice(i,1);changed()};
+ row.append(txt,b);ol.append(row);
+ }
+}
+function faceColor(w,side,t){
+ let p=(w.paints||[]).findLast(p=>p.side===side&&t>=p.start-1e-7&&t<=p.end+1e-7);
+ return p?p.color:w.colors[side]||'#e4d8bf';
+}
+function wallRegion(w,side,t,fl){
+ let x=w.x+(w.X-w.x)*t,z=w.z+(w.Z-w.z)*t,offset=(side?1:-1)*.3;
+ if(w.x===w.X)x+=offset;else z+=offset;
+ return regionAt(x,z,fl);
+}
+function addPaint(w,side,start,end,color){
+ let p=w.paints||[],out=[];
+ for(let v of p){
+ if(v.side!==side||v.end<=start||v.start>=end){out.push(v);continue}
+ if(v.start<start)out.push({...v,end:start});
+ if(v.end>end)out.push({...v,start:end});
+ }
+ out.push({side,start,end,color});w.paints=out;
+}
+function paintRoom(key){
+ let fl=floor(),reg=roomsFor(fl).regions.find(r=>r.key===key);if(!reg)return;
+ for(let w of fl.walls){
+ let len=Math.hypot(w.X-w.x,w.Z-w.z),n=Math.max(1,Math.ceil(len/.5));
+ for(let side=0;side<2;side++){
+ let start=null;
+ for(let j=0;j<=n;j++){
+ let hit=j<n&&wallRegion(w,side,(j+.5)/n,fl)?.key===key;
+ if(hit&&start===null)start=j/n;
+ if(!hit&&start!==null){addPaint(w,side,start,j/n,paint);start=null}
+ }
+ }
+ }
+}
+$('applyPaint').onclick=()=>{
+ if(!chosen)return;
+ if(($('paintScope').value==='face'&&chosen.type!=='wall')||($('paintScope').value==='room'&&chosen.type!=='room'))return;
+ if(chosen.type==='wall'){
+ let w=floor().walls.find(w=>w.id===chosen.id);if(!w)return;
+ snapshot();addPaint(w,chosen.side,0,1,paint);
+ }else if(chosen.type==='room'){snapshot();paintRoom(chosen.key)}
+ else return;
+ notice('Paint applied to the selected surface.');draw();
+};
+const colorNames=`aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen`.split(' ');
+let colorCtx=document.createElement('canvas').getContext('2d');
+const palette=colorNames.map(name=>{colorCtx.fillStyle=name;return {name,hex:colorCtx.fillStyle}});
+function setColor(c){if(!/^#[0-9a-f]{6}$/i.test(c))return;paint=c.toLowerCase();$('color').value=paint;$('hex').value=paint;$('sample').style.background=paint;swatches()}
+function swatches(){
+ let q=$('colorSearch').value.toLowerCase(),root=$('swatches');root.replaceChildren();
+ for(let c of palette.filter(v=>v.name.includes(q)||v.hex.includes(q))){
+ let b=document.createElement('button');b.style.background=c.hex;b.title=c.name+' · '+c.hex;b.setAttribute('aria-label',b.title);
+ if(c.hex===paint)b.classList.add('active');b.onclick=()=>setColor(c.hex);root.append(b);
+ }
+}
+$('color').oninput=()=>setColor($('color').value);
+$('hex').onchange=()=>{let v=$('hex').value;if(!v.startsWith('#'))v='#'+v;setColor(v);$('hex').value=paint};
+$('colorSearch').oninput=swatches;
+function qty(fl){
+ let bl=num('brickL',9,1,30),bw=num('brickW',4.5,1,20),bh=num('brickH',3,1,20),j=num('joint',.4,0,2),waste=num('waste',5,0,50)/100;
+ let volume=0;
+ for(let w of fl.walls){
+ if(w.masonry===false)continue;
+ let len=Math.hypot(w.X-w.x,w.Z-w.z),h=fl.height,area=len*h;
+ for(let o of w.open){
+ let s=clamp(o.t*len-o.w/2,0,len),e=clamp(o.t*len+o.w/2,0,len);
+ let oh=o.type==='door'?Math.min(h,7):Math.min(7,h*.88)-Math.min(3,h*.42);
+ area-=(e-s)*oh;
+ }
+ volume+=Math.max(0,area)*fl.thickness/12*.028316846592;
+ }
+ let inch=.0254,nom=(bl+j)*(bw+j)*(bh+j)*inch**3,solid=bl*bw*bh*inch**3;
+ let raw=volume/nom,bricks=Math.ceil(raw*(1+waste)),mortar=Math.max(0,volume-raw*solid);
+ let m=fl.materials||{},valid=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
+ let cement=valid(m.rcc)&&valid(m.rccRate)&&valid(m.mortarRate)?m.rcc*m.rccRate+mortar*m.mortarRate:null;
+ return {volume,bricks,mortar,cement,steel:valid(m.steel)?m.steel:null,rcc:valid(m.rcc)?m.rcc:null};
+}
+const fmt=(n,d=1)=>n===null?'Enter values':n.toLocaleString('en-IN',{maximumFractionDigits:d});
+function metrics(el,title,rows){
+ el.replaceChildren();let h=document.createElement('h2');h.textContent=title;el.append(h);
+ for(let [label,value] of rows){let row=document.createElement('div');row.className='metricRow';let a=document.createElement('span'),b=document.createElement('b');a.textContent=label;b.textContent=value;row.append(a,b);el.append(row)}
+}
+function materialUI(){
+ let q=qty(floor()),bag=num('bag',50,1,100);
+ metrics($('quantities'),'Selected floor',[
+ ['Masonry volume',fmt(q.volume,2)+' m³'],['Bricks incl. waste',fmt(q.bricks,0)],['Mortar volume',fmt(q.mortar,2)+' m³'],
+ ['Cement',q.cement===null?'Enter mix values':fmt(q.cement,0)+' kg'],['Cement bags',q.cement===null?'Enter mix values':fmt(Math.ceil(q.cement/bag),0)],['Steel',q.steel===null?'Enter BBS weight':fmt(q.steel,1)+' kg']]);
+ let all=floors.map(qty),sum=k=>all.reduce((s,v)=>s+(v[k]||0),0),complete=k=>all.every(v=>v[k]!==null);
+ metrics($('buildingQuantities'),'All floors',[
+ ['Bricks incl. waste',fmt(sum('bricks'),0)],['RCC',complete('rcc')?fmt(sum('rcc'),2)+' m³':'Incomplete'],
+ ['Cement bags',complete('cement')?fmt(Math.ceil(sum('cement')/bag),0):'Incomplete'],['Steel',complete('steel')?fmt(sum('steel'),1)+' kg':'Incomplete']]);
+}
+function syncMaterials(){
+ for(let id of floorMaterial){let v=floor().materials[id];$(id).value=typeof v==='number'?v:''}
+}
+for(let id of floorMaterial)$(id).onchange=()=>{
+ snapshot();let v=$(id).value.trim();floor().materials[id]=v===''?null:Math.max(0,Number(v)||0);materialUI();
+};
+let materialPrevious={};
+for(let id of materialIds){materialPrevious[id]=$(id).value;$(id).onchange=()=>{
+ let value=$(id).value;$(id).value=materialPrevious[id];snapshot();$(id).value=value;materialPrevious[id]=value;materialUI();
+}}
+function sync(){
+ $('count').textContent=floors.length+' / 50';$('floorList').replaceChildren();
+ floors.forEach((fl,i)=>{
+ let b=document.createElement('button');b.className=i===current?'active':'';
+ let n=document.createElement('span');n.textContent=fl.name;let a=document.createElement('small');a.textContent=(width*length).toFixed(0)+' ft²';b.append(n,a);
+ b.onclick=()=>{current=i;chosen=null;pending=null;if(view==='stack')setView('3d');sync();draw()};$('floorList').append(b);
+ });
+ $('add').disabled=floors.length>=50;$('remove').disabled=floors.length<=1;updateHistoryButtons();
+ $('width').value=width;$('length').value=length;$('floorName').value=floor().name;
+ $('height').value=floor().height;$('thickness').value=floor().thickness;
+ syncMaterials();selectInfo();materialUI();
+}
+function draw(){
+ if(view==='2d')drawPlan();else render3();
+ $('stats').innerHTML='';
+ let b=document.createElement('b');b.textContent=view==='stack'?floors.length+' floors':floor().name;
+ $('stats').append(b,document.createElement('br'),document.createTextNode(width+' × '+length+' ft · '+(width*length).toFixed(1)+' ft²'));
+ if(tab==='materials')materialUI();
+}
+function setView(v){
+ view=v;pending=null;
+ pc.hidden=v!=='2d';gc.hidden=v==='2d';$('planTools').hidden=v!=='2d';$('cut').disabled=v!=='3d';
+ document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+ if(v==='2d')$('error').hidden=true;else if(!gl)$('error').hidden=false;
+ draw();
+}
+function setTab(t){
+ tab=t;for(let k of ['plan','paint','materials'])$('tab-'+k).hidden=k!==t;
+ document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+ if(t==='plan')setView('2d');
+ if(t==='paint'){setTool('select');if(view==='stack')setView('3d')}
+ if(t==='materials')materialUI();
+ selectInfo();
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{setView(b.dataset.view)});
+function setTool(t){
+ tool=t;pending=null;document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===t));
+ $('drawHint').textContent=t==='wall'?'Click two endpoints':t==='select'?'Click a wall or room':'Click a wall';drawPlan();
+}
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+$('paintScope').onchange=()=>{chosen=null;selectInfo();draw()};
+$('roomName').onchange=()=>{
+ if(chosen?.type!=='room')return;snapshot();floor().names[chosen.key]=$('roomName').value.trim().slice(0,30)||'Room';invalidate();selectInfo();draw();
+};
+$('masonry').onchange=()=>{
+ if(chosen?.type!=='wall')return;let w=floor().walls.find(w=>w.id===chosen.id);if(!w)return;
+ snapshot();w.masonry=$('masonry').checked;materialUI();notice('Wall quantity classification updated.');
+};
+$('add').onclick=()=>{
+ if(floors.length>=50)return;snapshot();
+ let copy=$('addMode').value==='copy'?floor():null,newF=makeFloor(copy);
+ newF.materials={};floors.push(newF);current=floors.length-1;chosen=null;invalidate();setView('3d');sync();draw();
+ notice('Floor added. Enter its own engineered quantities.');
+};
+$('remove').onclick=()=>{
+ if(floors.length<=1||!confirm('Remove '+floor().name+'?'))return;snapshot();floors.splice(current,1);current=Math.max(0,current-1);chosen=null;invalidate();sync();draw();
+};
+$('undo').onclick=undoEdit;$('redo').onclick=redoEdit;
+$('floorName').onchange=()=>{snapshot();floor().name=$('floorName').value.trim()||'Floor '+current;sync();draw()};
+$('height').onchange=()=>{snapshot();floor().height=num('height',10,6,20);changed()};
+$('thickness').onchange=()=>{snapshot();floor().thickness=num('thickness',6,2,24);changed()};
+function resizeFootprint(){
+ let w=num('width',width,5,200),l=num('length',length,5,300);
+ if(w===width&&l===length)return;snapshot();
+ let sx=w/width,sz=l/length;
+ for(let fl of floors){
+ for(let a of fl.walls){let ratio=a.x===a.X?sz:sx;a.x*=sx;a.X*=sx;a.z*=sz;a.Z*=sz;a.open.forEach(o=>o.w*=ratio)}
+ fl.names={};
+ }
+ width=w;length=l;chosen=null;changed();notice('Footprints scaled. Room names reset after scaling.');
+}
+$('width').onchange=resizeFootprint;$('length').onchange=resizeFootprint;
+$('furnish').onchange=draw;$('cut').onchange=draw;$('grid').onchange=drawPlan;$('opacity').oninput=drawPlan;$('fitImage').onchange=drawPlan;
+$('uploadPlan').onclick=()=>$('imageFile').click();
+$('imageFile').onchange=async e=>{
+ let file=e.target.files[0];if(!file)return;
+ if(!['image/png','image/jpeg','image/webp','image/gif','image/bmp'].includes(file.type)||file.size>8*1024*1024){notice('Choose an image under 8 MB.');return}
+ let reader=new FileReader();reader.onload=()=>{snapshot();floor().image=reader.result;setView('2d');notice('Image added as a tracing underlay. Draw walls over it.');};reader.readAsDataURL(file);e.target.value='';
+};
+$('clearImage').onclick=()=>{if(floor().image){snapshot();floor().image=null;drawPlan()}};
+let pointers=new Map(),pinch=0;
+gc.addEventListener('contextmenu',e=>e.preventDefault());
+gc.addEventListener('pointerdown',e=>{
+ gc.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,pan:e.button===2||e.shiftKey,moved:false});pinch=0;
+});
+gc.addEventListener('pointermove',e=>{
+ let p=pointers.get(e.pointerId);if(!p)return;
+ let dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+ if(Math.hypot(p.x-p.startX,p.y-p.startY)>4)p.moved=true;
+ if(pointers.size===2){let [a,b]=[...pointers.values()],d=Math.hypot(a.x-b.x,a.y-b.y);a.moved=b.moved=true;if(pinch&&d)zoom=clamp(zoom*d/pinch,.35,5);pinch=d}
+ else if(p.moved&&p.pan){let s=Math.max(width,length,view==='stack'?floors.reduce((n,f)=>n+f.height+.6,0):0)*1.44/Math.max(200,gc.clientHeight)/zoom;
+ pan[0]-=Math.cos(yaw)*dx*s;pan[1]+=Math.sin(yaw)*dx*s;pan[2]+=dy*s;
+ }else if(p.moved){yaw-=dx*.008;pitch=clamp(pitch+dy*.008,.12,1.52)}
+ if(p.moved)render3();
+});
+gc.addEventListener('pointerup',e=>{let p=pointers.get(e.pointerId);pointers.delete(e.pointerId);pinch=0;if(p&&!p.moved&&!p.pan)pick3(e)});
+for(let ev of ['pointercancel','lostpointercapture'])gc.addEventListener(ev,e=>{pointers.delete(e.pointerId);pinch=0});
+gc.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.35,5);render3()},{passive:false});
+$('resetView').onclick=()=>{yaw=.72;pitch=.82;zoom=1;pan=[0,0,0];draw()};
+$('export').onclick=()=>{
+ draw();let src=view==='2d'?pc:gc,out=document.createElement('canvas');out.width=src.width;out.height=src.height;
+ let c=out.getContext('2d');c.fillStyle=view==='2d'?'#e9efe7':'#d1ded2';c.fillRect(0,0,out.width,out.height);c.drawImage(src,0,0);
+ let a=document.createElement('a');a.download='home-studio-'+view+'.png';a.href=out.toDataURL('image/png');a.click();
+};
+$('save').onclick=()=>{
+ let settings={};for(let id of materialIds)settings[id]=$(id).value;
+ let data={format:'home-studio-pro-1',width,length,floors,current,nextId,settings};
+ let url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='home-studio-project.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ notice('Project download prepared.');
+};
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ let file=e.target.files[0];if(!file)return;
+ try{
+ if(file.size>100*1024*1024)throw Error();
+ let s=JSON.parse(await file.text()),finite=(v,a,b)=>typeof v==='number'&&Number.isFinite(v)&&v>=a&&v<=b;
+ if(s.format!=='home-studio-pro-1'||!finite(s.width,5,200)||!finite(s.length,5,300)||!Array.isArray(s.floors)||!s.floors.length||s.floors.length>50)throw Error();
+ let idSet=new Set(),maxId=0;
+ for(let fl of s.floors){
+ if(typeof fl.name!=='string'||!finite(fl.height,6,20)||!finite(fl.thickness,2,24)||!Array.isArray(fl.walls)||fl.walls.length>1000)throw Error();
+ fl.name=fl.name.slice(0,35);fl.names=fl.names&&typeof fl.names==='object'?fl.names:{};fl.materials=fl.materials&&typeof fl.materials==='object'?fl.materials:{};
+ for(let id of floorMaterial)if(!finite(fl.materials[id],0,1e12))fl.materials[id]=null;
+ if(fl.image&&(!/^data:image\/(png|jpeg|webp|gif|bmp);base64,/i.test(fl.image)||fl.image.length>12*1024*1024))fl.image=null;
+ for(let w of fl.walls){
+ if(!Number.isInteger(w.id)||idSet.has(w.id)||!finite(w.x,0,s.width)||!finite(w.X,0,s.width)||!finite(w.z,0,s.length)||!finite(w.Z,0,s.length)||(w.x!==w.X&&w.z!==w.Z)||Math.hypot(w.X-w.x,w.Z-w.z)<.01||w.X<w.x||w.Z<w.z||!Array.isArray(w.open))throw Error();
+ idSet.add(w.id);maxId=Math.max(maxId,w.id);
+ w.colors=Array.isArray(w.colors)&&w.colors.length===2&&w.colors.every(c=>/^#[0-9a-f]{6}$/i.test(c))?w.colors:['#e4d8bf','#e4d8bf'];
+ let len=Math.hypot(w.X-w.x,w.Z-w.z);
+ w.open=w.open.filter(o=>finite(o.t,0,1)&&finite(o.w,.1,len)&&['door','window'].includes(o.type));
+ w.paints=Array.isArray(w.paints)?w.paints.filter(p=>[0,1].includes(p.side)&&finite(p.start,0,1)&&finite(p.end,p.start,1)&&/^#[0-9a-f]{6}$/i.test(p.color)):[];
+ }
+ }
+ snapshot();width=s.width;length=s.length;floors=s.floors;current=Number.isInteger(s.current)?clamp(s.current,0,floors.length-1):0;nextId=maxId+1;chosen=null;invalidate();
+ for(let id of materialIds)if(s.settings?.[id]!==undefined)$(id).value=s.settings[id];
+ for(let id of materialIds)materialPrevious[id]=$(id).value;
+ setView('3d');sync();draw();enterEditor();notice('Project opened.');
+ }catch{notice('Unable to open this project file.')}
+ e.target.value='';
+};
+setColor(paint);setTool('select');sync();setView('2d');
+// Home and project setup
+let activeProject=false,setupMode=null,referenceImage=null,cornerPoints=[],marking=false,detected=null,refRect=null,rectified=null;
+let reviewMode='select',reviewSelected=-1,reviewStart=null,reviewDrag=null,refZoom=1,refPan=[0,0],reviewPast=[],reviewFuture=[];
+function enterEditor(){
+ activeProject=true;$('homeScreen').hidden=true;$('setupScreen').hidden=true;
+ requestAnimationFrame(()=>draw());
+}
+function goHome(){
+ pending=null;$('homeScreen').hidden=false;$('resume').hidden=!activeProject;
+ $('setupScreen').hidden=true;
+}
+$('goHome').onclick=goHome;
+$('resume').onclick=enterEditor;
+$('homeOpen').onclick=()=>$('file').click();
+function openSetup(mode){
+ setupMode=mode;cornerPoints=[];marking=false;resetDetection();
+ $('setupTitle').textContent=mode==='reference'?'Import reference plan':'Create a new design';
+ $('setupDescription').textContent=mode==='reference'?'Enter the real footprint dimensions, then align the image and review detected walls.':'Set the footprint size. Your first floor starts with an empty grid.';
+ $('setupWidth').value=mode==='reference'?17.5:30;$('setupLength').value=mode==='reference'?30:40;
+ $('referenceSetup').hidden=mode!=='reference';$('createProject').disabled=mode==='reference';
+ $('createProject').textContent=mode==='reference'?'Create editable plan':'Create blank design';
+ $('setupError').textContent=activeProject?'Creating a design replaces the current workspace. Save it first if needed.':'';
+ $('detectStatus').textContent='Check the dimensions and image corners before detection.';
+ $('setupScreen').hidden=false;if(mode==='reference')drawReference();
+}
+$('newStart').onclick=()=>openSetup('new');
+$('refStart').onclick=()=>$('referenceFile').click();
+$('referenceFile').onchange=async e=>{
+ let file=e.target.files[0];e.target.value='';if(!file)return;
+ if(!['image/png','image/jpeg','image/webp','image/bmp'].includes(file.type)||file.size>8*1024*1024){
+ $('homeOpen').title='Choose a PNG, JPEG, WebP or BMP under 8 MB.';alert('Choose a PNG, JPEG, WebP or BMP under 8 MB.');return;
+ }
+ try{
+ let url=URL.createObjectURL(file),im=new Image();
+ await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject;im.src=url});
+ URL.revokeObjectURL(url);referenceImage=im;openSetup('reference');requestAnimationFrame(()=>alignReference());
+ }catch{alert('Could not read this image. Try a PNG or JPEG.')}
+};
+$('cancelSetup').onclick=()=>{$('setupScreen').hidden=true;marking=false};
+function resetDetection(){
+ detected=null;rectified=null;reviewPast=[];reviewFuture=[];reviewSelected=-1;reviewStart=null;reviewDrag=null;refZoom=1;refPan=[0,0];$('reviewTools').hidden=true;$('wallMeasure').hidden=true;if(setupMode==='reference'){$('createProject').disabled=true;$('detectStatus').textContent='Run detection after adjusting the setup.'}
+}
+for(let id of ['setupWidth','setupLength','detectMode','minWall','suggestGaps'])$(id).oninput=()=>{resetDetection();drawReference()};
+function defaultCorners(){return [[0,0],[1,0],[1,1],[0,1]]}
+function corners(){return cornerPoints.length===4?cornerPoints:defaultCorners()}
+function drawReference(){
+ if(setupMode!=='reference'||!referenceImage||$('setupScreen').hidden)return;
+ let c=$('refCanvas'),r=c.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),w=Math.max(1,r.width),h=Math.max(1,r.height);
+ c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
+ let g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#101e25';g.fillRect(0,0,w,h);
+ let im=detected&&rectified?rectified:referenceImage,iw=im.width||im.naturalWidth,ih=im.height||im.naturalHeight;
+ let scale=Math.min((w-16)/iw,(h-16)/ih),dw=iw*scale,dh=ih*scale,ox=(w-dw)/2,oy=(h-dh)/2;
+ if(detected){dw*=refZoom;dh*=refZoom;ox=(w-dw)/2+refPan[0];oy=(h-dh)/2+refPan[1]}
+ refRect={ox,oy,dw,dh};g.drawImage(im,ox,oy,dw,dh);
+ if(detected){
+ let W=+$('setupWidth').value,L=+$('setupLength').value;
+ g.lineWidth=2.5;g.lineCap='round';
+ detected.forEach((v,i)=>{
+ g.strokeStyle=i===reviewSelected?'#5bd6ff':'#24e875';
+ g.beginPath();g.moveTo(ox+v.x/W*dw,oy+v.z/L*dh);g.lineTo(ox+v.X/W*dw,oy+v.Z/L*dh);g.stroke();
+ for(let o of v.open||[]){
+ let t1=o.t-o.w/(2*Math.hypot(v.X-v.x,v.Z-v.z)),t2=o.t+o.w/(2*Math.hypot(v.X-v.x,v.Z-v.z));
+ g.strokeStyle=o.suggested?'#ffb54e':'#62baff';g.setLineDash([4,3]);g.lineWidth=3;g.beginPath();
+ g.moveTo(ox+(v.x+(v.X-v.x)*t1)/W*dw,oy+(v.z+(v.Z-v.z)*t1)/L*dh);
+ g.lineTo(ox+(v.x+(v.X-v.x)*t2)/W*dw,oy+(v.z+(v.Z-v.z)*t2)/L*dh);g.stroke();g.setLineDash([]);
+ }
+ if(i===reviewSelected)for(let [x,z] of [[v.x,v.z],[v.X,v.Z]]){g.fillStyle='#5bd6ff';g.beginPath();g.arc(ox+x/W*dw,oy+z/L*dh,5,0,Math.PI*2);g.fill()}
+ });
+ if(reviewStart){g.fillStyle='#5bd6ff';g.beginPath();g.arc(ox+reviewStart[0]/W*dw,oy+reviewStart[1]/L*dh,5,0,Math.PI*2);g.fill()}
+ }else{
+ let pts=marking?cornerPoints:corners();
+ g.strokeStyle='#c5f18c';g.lineWidth=2;g.beginPath();
+ pts.forEach(([x,y],i)=>{let X=ox+x*dw,Y=oy+y*dh;i?g.lineTo(X,Y):g.moveTo(X,Y)});if(pts.length===4)g.closePath();g.stroke();
+ pts.forEach(([x,y],i)=>{let X=ox+x*dw,Y=oy+y*dh;g.fillStyle='#bce4a0';g.beginPath();g.arc(X,Y,5,0,Math.PI*2);g.fill();g.font='bold 12px system-ui';g.fillText(String(i+1),X+7,Y-6)});
+ }
+}
+$('markCorners').onclick=()=>{
+ resetDetection();cornerPoints=[];marking=true;$('cornerHint').textContent='Click corner 1, the top-left of the plan.';drawReference();
+};
+$('fullImage').onclick=()=>{cornerPoints=[];marking=false;resetDetection();$('cornerHint').textContent='Full image selected.';drawReference()};
+function convexQuad(p){
+ let signs=[];
+ for(let i=0;i<4;i++){let a=p[i],b=p[(i+1)%4],c=p[(i+2)%4];signs.push((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]))}
+ return signs.every(v=>v>.0005)||signs.every(v=>v<-.0005);
+}
+function refPoint(e){
+ if(!refRect)return null;let r=$('refCanvas').getBoundingClientRect(),{ox,oy,dw,dh}=refRect;
+ return [(e.clientX-r.left-ox)/dw,(e.clientY-r.top-oy)/dh];
+}
+function refWorld(e){
+ let p=refPoint(e);if(!p)return null;
+ let [W,L]=setupDims();return [clamp(Math.round(p[0]*W*2)/2,0,W),clamp(Math.round(p[1]*L*2)/2,0,L)];
+}
+function reviewHit(e){
+ let p=refPoint(e);if(!p||!detected)return null;
+ let [W,L]=setupDims(),best=-1,endpoint=-1,dist=14;
+ detected.forEach((v,i)=>{
+ let x1=v.x/W*refRect.dw,y1=v.z/L*refRect.dh,x2=v.X/W*refRect.dw,y2=v.Z/L*refRect.dh,px=p[0]*refRect.dw,py=p[1]*refRect.dh;
+ let dx=x2-x1,dy=y2-y1,t=clamp(((px-x1)*dx+(py-y1)*dy)/(dx*dx+dy*dy||1),0,1),d=Math.hypot(px-x1-t*dx,py-y1-t*dy);
+ let d1=Math.hypot(px-x1,py-y1),d2=Math.hypot(px-x2,py-y2);
+ if(Math.min(d1,d2)<10&&Math.min(d1,d2)<dist){best=i;endpoint=d1<d2?0:1;dist=Math.min(d1,d2)}
+ else if(d<dist&&endpoint<0){best=i;dist=d}
+ });return best<0?null:{i:best,endpoint};
+}
+function reviewUI(){
+ $('deleteDetected').disabled=reviewSelected<0;
+ let v=detected?.[reviewSelected],has=!!v?.open?.some(o=>o.suggested);
+ for(let id of ['fillGaps','confirmDoor','confirmWindow'])$(id).disabled=!has;
+ $('reviewUndo').disabled=!reviewPast.length;$('reviewRedo').disabled=!reviewFuture.length;
+ $('wallMeasure').hidden=!v;
+ if(v)for(let [id,n] of [['rx1',v.x],['rz1',v.z],['rx2',v.X],['rz2',v.Z]])$(id).value=Number(n.toFixed(2));
+ $('reviewTools').hidden=!detected;
+ if(detected)$('detectStatus').textContent=detected.length+' editable wall runs. Check orange gaps and blue selected endpoints.';
+ drawReference();
+}
+function reviewModeSet(mode){
+ reviewMode=mode;reviewStart=null;
+ document.querySelectorAll('[data-review]').forEach(b=>b.classList.toggle('primary',b.dataset.review===mode));
+ drawReference();
+}
+document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>reviewModeSet(b.dataset.review));
+$('refCanvas').onpointerdown=e=>{
+ let p=refPoint(e);if(!p)return;
+ if(marking){
+ if(p.some(v=>v<0||v>1))return;
+ cornerPoints.push(p);
+ if(cornerPoints.length===4){
+ if(!convexQuad(cornerPoints)){cornerPoints=[];$('cornerHint').textContent='Corners must form a convex outline. Start again.'}
+ else{marking=false;$('cornerHint').textContent='Corners set. Detect walls to continue.'}
+ }else $('cornerHint').textContent='Click corner '+(cornerPoints.length+1)+', clockwise.';
+ drawReference();return;
+ }
+ if(!detected)return;
+ if(reviewMode==='pan'){reviewDrag={pan:true,x:e.clientX,y:e.clientY};$('refCanvas').setPointerCapture(e.pointerId);return}
+ if(reviewMode==='add'){
+ let q=refWorld(e);if(!reviewStart){reviewStart=q;drawReference();return}
+ let [x,z]=reviewStart,[X,Z]=q;if(Math.abs(X-x)>Math.abs(Z-z))Z=z;else X=x;
+ if(x!==X||z!==Z){reviewSnapshot();detected.push({x:Math.min(x,X),z:Math.min(z,Z),X:Math.max(x,X),Z:Math.max(z,Z),open:[]})}
+ reviewStart=null;reviewSelected=detected.length-1;reviewUI();return;
+ }
+ let hit=reviewHit(e);reviewSelected=hit?hit.i:-1;
+ if(hit&&hit.endpoint>=0){reviewDrag={i:hit.i,endpoint:hit.endpoint,before:JSON.stringify(detected),original:JSON.parse(JSON.stringify(detected[hit.i]))};$('refCanvas').setPointerCapture(e.pointerId)}
+ reviewUI();
+};
+$('refCanvas').onpointermove=e=>{
+ if(!reviewDrag)return;
+ if(reviewDrag.pan){refPan[0]+=e.clientX-reviewDrag.x;refPan[1]+=e.clientY-reviewDrag.y;reviewDrag.x=e.clientX;reviewDrag.y=e.clientY;drawReference();return}
+ let v=detected[reviewDrag.i],q=refWorld(e),old=reviewDrag.original,vertical=old.x===old.X;
+ if(!v||!q)return;
+ if(vertical){if(reviewDrag.endpoint===0)v.z=Math.min(q[1],v.Z-.5);else v.Z=Math.max(q[1],v.z+.5)}
+ else{if(reviewDrag.endpoint===0)v.x=Math.min(q[0],v.X-.5);else v.X=Math.max(q[0],v.x+.5)}
+ // Keep suggested gaps only while they fit inside the adjusted wall.
+ let len=Math.hypot(v.X-v.x,v.Z-v.z);v.open=(v.open||[]).filter(o=>o.t*len-o.w/2>=0&&o.t*len+o.w/2<=len);
+ drawReference();
+};
+function reviewSnapshot(before=JSON.stringify(detected)){
+ reviewPast.push(before);if(reviewPast.length>30)reviewPast.shift();reviewFuture=[];
+}
+function reviewUndo(){
+ if(!reviewPast.length)return;reviewFuture.push(JSON.stringify(detected));detected=JSON.parse(reviewPast.pop());reviewSelected=-1;reviewUI();
+}
+function reviewRedo(){
+ if(!reviewFuture.length)return;reviewPast.push(JSON.stringify(detected));detected=JSON.parse(reviewFuture.pop());reviewSelected=-1;reviewUI();
+}
+for(let ev of ['pointerup','pointercancel','lostpointercapture'])$('refCanvas').addEventListener(ev,()=>{
+ if(reviewDrag?.before&&reviewDrag.before!==JSON.stringify(detected))reviewSnapshot(reviewDrag.before);
+ reviewDrag=null;if(detected)reviewUI();
+});
+$('deleteDetected').onclick=()=>{if(reviewSelected>=0){reviewSnapshot();detected.splice(reviewSelected,1);reviewSelected=-1;reviewUI()}};
+$('fillGaps').onclick=()=>{if(reviewSelected>=0){reviewSnapshot();detected[reviewSelected].open=detected[reviewSelected].open.filter(o=>!o.suggested);reviewUI()}};
+for(let [id,type] of [['confirmDoor','door'],['confirmWindow','window']])$(id).onclick=()=>{
+ if(reviewSelected<0)return;reviewSnapshot();
+ for(let o of detected[reviewSelected].open)if(o.suggested){o.type=type;o.suggested=false}
+ reviewUI();
+};
+$('reviewUndo').onclick=reviewUndo;$('reviewRedo').onclick=reviewRedo;
+for(let id of ['rx1','rz1','rx2','rz2'])$(id).onchange=()=>{
+ if(reviewSelected<0)return;let v=detected[reviewSelected],[W,L]=setupDims(),vertical=v.x===v.X;
+ let x1=Number($('rx1').value),z1=Number($('rz1').value),x2=Number($('rx2').value),z2=Number($('rz2').value);
+ if(![x1,z1,x2,z2].every(Number.isFinite)){reviewUI();return}
+ x1=clamp(x1,0,W);x2=clamp(x2,0,W);z1=clamp(z1,0,L);z2=clamp(z2,0,L);
+ if(vertical){if(id==='rx2')x1=x2;else x2=x1}else{if(id==='rz2')z1=z2;else z2=z1}
+ if(x2<x1||z2<z1||Math.hypot(x2-x1,z2-z1)<.1){reviewUI();return}
+ reviewSnapshot();Object.assign(v,{x:x1,z:z1,X:x2,Z:z2});
+ let len=Math.hypot(x2-x1,z2-z1);v.open=v.open.filter(o=>o.t*len-o.w/2>=0&&o.t*len+o.w/2<=len);reviewUI();
+};
+$('zoomIn').onclick=()=>{refZoom=clamp(refZoom*1.3,1,5);drawReference()};
+$('zoomOut').onclick=()=>{refZoom=clamp(refZoom/1.3,1,5);drawReference()};
+$('fitPreview').onclick=()=>{refZoom=1;refPan=[0,0];drawReference()};
+// Solve the projective transform from the output rectangle to the four image corners.
+function homography(p){
+ let uv=[[0,0],[1,0],[1,1],[0,1]],a=[];
+ for(let i=0;i<4;i++){let [u,v]=uv[i],[x,y]=p[i];a.push([u,v,1,0,0,0,-u*x,-v*x,x],[0,0,0,u,v,1,-u*y,-v*y,y])}
+ for(let i=0;i<8;i++){
+ let k=i;for(let j=i+1;j<8;j++)if(Math.abs(a[j][i])>Math.abs(a[k][i]))k=j;
+ if(Math.abs(a[k][i])<1e-10)throw Error('Invalid corners');
+ [a[i],a[k]]=[a[k],a[i]];let d=a[i][i];for(let j=i;j<9;j++)a[i][j]/=d;
+ for(let k=0;k<8;k++)if(k!==i){let v=a[k][i];for(let j=i;j<9;j++)a[k][j]-=v*a[i][j]}
+ }
+ return a.map(row=>row[8]);
+}
+function rectify(im,quad,W,L){
+ let max=900,scale=max/Math.max(W,L),w=Math.max(32,Math.round(W*scale)),h=Math.max(32,Math.round(L*scale));
+ // Bound source pixel memory for large phone photos.
+ let factor=Math.min(1,2000/Math.max(im.naturalWidth,im.naturalHeight));
+ let src=document.createElement('canvas');src.width=Math.max(1,Math.round(im.naturalWidth*factor));src.height=Math.max(1,Math.round(im.naturalHeight*factor));
+ let sg=src.getContext('2d',{willReadFrequently:true});sg.drawImage(im,0,0,src.width,src.height);
+ let data=sg.getImageData(0,0,src.width,src.height).data;
+ let out=document.createElement('canvas');out.width=w;out.height=h;let g=out.getContext('2d',{willReadFrequently:true}),result=g.createImageData(w,h),dst=result.data,H=homography(quad);
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+ let u=(i+.5)/w,v=(j+.5)/h,den=H[6]*u+H[7]*v+1;
+ let x=clamp((H[0]*u+H[1]*v+H[2])/den*(src.width-1),0,src.width-1),y=clamp((H[3]*u+H[4]*v+H[5])/den*(src.height-1),0,src.height-1);
+ let x0=Math.floor(x),y0=Math.floor(y),x1=Math.min(src.width-1,x0+1),y1=Math.min(src.height-1,y0+1),fx=x-x0,fy=y-y0,k=(j*w+i)*4;
+ for(let c=0;c<3;c++)dst[k+c]=data[(y0*src.width+x0)*4+c]*(1-fx)*(1-fy)+data[(y0*src.width+x1)*4+c]*fx*(1-fy)+data[(y1*src.width+x0)*4+c]*(1-fx)*fy+data[(y1*src.width+x1)*4+c]*fx*fy;
+ dst[k+3]=255;
+ }
+ g.putImageData(result,0,0);return out;
+}
+function paperBounds(pix,w,h){
+ let block=8,nx=Math.ceil(w/block),ny=Math.ceil(h/block),ok=new Uint8Array(nx*ny);
+ for(let by=0;by<ny;by++)for(let bx=0;bx<nx;bx++){
+ let n=0,total=0;
+ for(let y=by*block;y<Math.min(h,(by+1)*block);y++)for(let x=bx*block;x<Math.min(w,(bx+1)*block);x++){
+ let i=(y*w+x)*4,r=pix[i],g=pix[i+1],b=pix[i+2],lo=Math.min(r,g,b),hi=Math.max(r,g,b);
+ if(lo>90&&hi-lo<65)n++;total++;
+ }
+ if(n/total>.56)ok[by*nx+bx]=1;
+ }
+ let seen=new Uint8Array(ok.length),q=new Int32Array(ok.length),best=[];
+ for(let i=0;i<ok.length;i++)if(ok[i]&&!seen[i]){
+ let head=0,tail=0;q[tail++]=i;seen[i]=1;
+ while(head<tail){let k=q[head++],x=k%nx,y=Math.floor(k/nx);
+ for(let j of [x>0?k-1:-1,x<nx-1?k+1:-1,y>0?k-nx:-1,y<ny-1?k+nx:-1])if(j>=0&&ok[j]&&!seen[j]){seen[j]=1;q[tail++]=j}
+ }
+ if(tail>best.length)best=Array.from(q.slice(0,tail));
+ }
+ if(best.length<ok.length*.12)return null;
+ let pts=[];
+ for(let k of best){let x=k%nx*block,y=Math.floor(k/nx)*block;pts.push([x,y],[Math.min(w-1,x+block),y],[x,Math.min(h-1,y+block)],[Math.min(w-1,x+block),Math.min(h-1,y+block)])}
+ pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ const turn=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ let lower=[],upper=[];
+ for(let p of pts){while(lower.length>1&&turn(lower.at(-2),lower.at(-1),p)<=0)lower.pop();lower.push(p)}
+ for(let i=pts.length-1;i>=0;i--){let p=pts[i];while(upper.length>1&&turn(upper.at(-2),upper.at(-1),p)<=0)upper.pop();upper.push(p)}
+ lower.pop();upper.pop();return lower.concat(upper);
+}
+function clipToHull(mask,w,h,hull){
+ if(!hull)return mask;
+ for(let y=0;y<h;y++){
+ let xs=[];
+ for(let i=0;i<hull.length;i++){let a=hull[i],b=hull[(i+1)%hull.length];if((a[1]>y)!==(b[1]>y))xs.push(a[0]+(y-a[1])*(b[0]-a[0])/(b[1]-a[1]))}
+ let lo=xs.length?Math.min(...xs):w,hi=xs.length?Math.max(...xs):-1;
+ for(let x=0;x<w;x++)if(x<lo||x>hi)mask[y*w+x]=0;
+ }
+ return mask;
+}
+
+// Line detection uses colour contrast and a slope-aware Hough transform.
+function makeInk(pix,w,h,mode='auto'){
+ let N=w*h,red=new Uint8Array(N),dark=new Uint8Array(N),nr=0;
+ let stride=w+1,integral=new Float64Array((w+1)*(h+1));
+ for(let y=0;y<h;y++){
+ let sum=0;
+ for(let x=0;x<w;x++){let i=(y*w+x)*4;sum+=.299*pix[i]+.587*pix[i+1]+.114*pix[i+2];integral[(y+1)*stride+x+1]=integral[y*stride+x+1]+sum}
+ }
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+ let i=y*w+x,r=pix[4*i],g=pix[4*i+1],b=pix[4*i+2],lum=.299*r+.587*g+.114*b;
+ let x0=Math.max(0,x-8),x1=Math.min(w,x+9),y0=Math.max(0,y-8),y1=Math.min(h,y+9);
+ let avg=(integral[y1*stride+x1]-integral[y0*stride+x1]-integral[y1*stride+x0]+integral[y0*stride+x0])/((x1-x0)*(y1-y0));
+ if(r-g>5&&r-b>4&&r-(g+b)/2>7&&lum<avg-6){red[i]=1;nr++}
+ if(lum<avg-13&&lum<165)dark[i]=1;
+ }
+ return mode==='red'||(mode==='auto'&&nr/N>.0005)?red:dark;
+}
+function houghLines(mask,w,h,vertical,maxSlope=.38){
+ let cx=(w-1)/2,cy=(h-1)/2,points=[];
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(mask[y*w+x])points.push([x,y]);
+ if(points.length<15)return [];
+ // Limit voting work on noisy photographs.
+ let stride=Math.max(1,Math.ceil(points.length/55000)),sample=points.filter((_,i)=>i%stride===0);
+ let radius=Math.ceil((vertical?w:h)/2+maxSlope*(vertical?h:w)/2)+4,bin=2,bins=Math.ceil(radius*2/bin)+3,candidates=[];
+ let steps=Math.ceil(maxSlope/.008);
+ for(let j=-steps;j<=steps;j++){
+ let a=j*maxSlope/steps,votes=new Uint32Array(bins);
+ for(let [x,y] of sample){
+ let rho=vertical?(x-cx)-a*(y-cy):(y-cy)-a*(x-cx);
+ let k=Math.floor((rho+radius)/bin);if(k>=0&&k<bins)votes[k]++;
+ }
+ let peaks=[];
+ for(let k=1;k<bins-1;k++)if(votes[k]>=8&&votes[k]>=votes[k-1]&&votes[k]>=votes[k+1])peaks.push([k,votes[k]]);
+ peaks.sort((a,b)=>b[1]-a[1]);
+ for(let [k,n] of peaks.slice(0,12))candidates.push({a,r:(k+.5)*bin-radius,n});
+ }
+ candidates.sort((a,b)=>b.n-a.n);
+ let selected=[],lines=[];
+ for(let c of candidates.slice(0,650)){
+ // Suppress the same line at neighbouring angles before collecting support.
+ if(selected.some(v=>Math.abs(v.r-c.r)<4&&Math.abs(v.a-c.a)*(vertical?h:w)<12))continue;
+ selected.push(c);
+ let near=[],tol=3.5;
+ for(let [x,y] of points){
+ let u=vertical?y-cy:x-cx,v=vertical?x-cx:y-cy;
+ if(Math.abs(v-c.a*u-c.r)<=tol)near.push([u,v]);
+ }
+ if(near.length<18)continue;
+ // Fit a line through the supported pixels, then reject outliers.
+ let fit=(pts)=>{
+ let n=pts.length,su=0,sv=0,suu=0,suv=0;
+ for(let [u,v] of pts){su+=u;sv+=v;suu+=u*u;suv+=u*v}
+ let d=n*suu-su*su;if(Math.abs(d)<1)return [c.a,c.r];
+ let a=(n*suv-su*sv)/d;return [a,(sv-a*su)/n];
+ };
+ let [a,r]=fit(near);
+ if(Math.abs(a)>maxSlope+.015)continue;
+ near=near.filter(([u,v])=>Math.abs(v-a*u-r)<2.7);
+ if(near.length<18)continue;
+ [a,r]=fit(near);
+ let along=vertical?h:w,offset=vertical?cy:cx,occupied=new Uint8Array(along);
+ for(let [u,v] of near){let k=Math.round(u+offset);if(k>=0&&k<along)occupied[k]=1}
+ let runs=[],start=-1,last=-1,gap=clamp(Math.round(along*.014),4,13);
+ for(let k=0;k<along+gap+1;k++){
+ if(k<along&&occupied[k]){if(start<0)start=k;last=k}
+ else if(start>=0&&k-last>gap){runs.push([start,last]);start=-1}
+ }
+ let longest=Math.max(0,...runs.map(([s,e])=>e-s+1));
+ if(longest<Math.max(24,along*.065))continue;
+ if(lines.some(v=>Math.abs(v.r-r)<4.5&&Math.abs(v.a-a)*along<15))continue;
+ lines.push({a,r,runs,score:longest,vertical,cx,cy});
+ if(lines.length>=45)break;
+ }
+ return lines.sort((a,b)=>b.score-a.score);
+}
+function lineXY(line,t){
+ return line.vertical?[line.cx+line.r+line.a*(t-line.cy),t]:[t,line.cy+line.r+line.a*(t-line.cx)];
+}
+function intersectHV(h,v){
+ // y = h.cy + h.r + h.a (x - h.cx)
+ // x = v.cx + v.r + v.a (y - v.cy)
+ let h0=h.cy+h.r-h.a*h.cx,v0=v.cx+v.r-v.a*v.cy;
+ let x=(v0+v.a*h0)/(1-v.a*h.a),y=h0+h.a*x;
+ return [x,y];
+}
+function autoFrame(pix,w,h,mode){
+ let mask=clipToHull(makeInk(pix,w,h,mode),w,h,paperBounds(pix,w,h)),hs=houghLines(mask,w,h,false),vs=houghLines(mask,w,h,true);
+ if(hs.length<2||vs.length<2)return null;
+ // Prefer long, well-supported borders. Text seldom spans this much of the plan.
+ let H=hs.filter(v=>v.score>=hs[0].score*.48),V=vs.filter(v=>v.score>=vs[0].score*.55);
+ if(H.length<2||V.length<2)return null;
+ let posH=l=>lineXY(l,w/2)[1],posV=l=>lineXY(l,h/2)[0];
+ let best=null,bestScore=-Infinity;
+ for(let i=0;i<H.length;i++)for(let j=i+1;j<H.length;j++)
+ for(let k=0;k<V.length;k++)for(let m=k+1;m<V.length;m++){
+ let [top,bot]=[H[i],H[j]].sort((a,b)=>posH(a)-posH(b));
+ let [left,right]=[V[k],V[m]].sort((a,b)=>posV(a)-posV(b));
+ let p=[intersectHV(top,left),intersectHV(top,right),intersectHV(bot,right),intersectHV(bot,left)];
+ if(!convexQuad(p.map(([x,y])=>[x/w,y/h])))continue;
+ if(p.some(([x,y])=>x<-w*.04||x>w*1.04||y<-h*.04||y>h*1.04))continue;
+ let [a,b,c,d]=p,ww=(Math.hypot(b[0]-a[0],b[1]-a[1])+Math.hypot(c[0]-d[0],c[1]-d[1]))/2,
+ hh=(Math.hypot(d[0]-a[0],d[1]-a[1])+Math.hypot(c[0]-b[0],c[1]-b[1]))/2;
+ if(ww<w*.12||hh<h*.12)continue;
+ let coverage=(l,p1,p2)=>{
+ let len=l.vertical?Math.abs(p2[1]-p1[1]):Math.abs(p2[0]-p1[0]);
+ return Math.min(1,l.score/Math.max(1,len));
+ };
+ let support=coverage(top,a,b)+coverage(bot,d,c)+coverage(left,a,d)+coverage(right,b,c);
+ // Larger frames with four supported sides are favoured over inner rooms.
+ let area=ww*hh/(w*h),score=support+2.2*Math.sqrt(area);
+ if(score>bestScore){bestScore=score;best=p}
+ }
+ return best?best.map(([x,y])=>[clamp(x/(w-1),0,1),clamp(y/(h-1),0,1)]):null;
+}
+
+// Group collinear strokes, retain connected wall runs, and optionally suggest gaps.
+function tidyWalls(raw,W,L,minFt,suggest){
+ let all=[];
+ for(let vertical of [false,true]){
+ let segs=raw.filter(c=>c.vertical===vertical).sort((a,b)=>b.score-a.score),groups=[];
+ for(let c of segs){
+ let g=groups.find(g=>Math.abs(g.pos-c.pos)<.65);
+ if(!g){g={pos:c.pos,items:[]};groups.push(g)}
+ g.items.push(c);
+ }
+ for(let g of groups){
+ let items=g.items.sort((a,b)=>a.start-b.start),runs=[];
+ for(let c of items){
+ let last=runs.at(-1);
+ if(last&&c.start<=last.end+.3){last.end=Math.max(last.end,c.end);last.score=Math.max(last.score,c.score)}
+ else runs.push({...c});
+ }
+ let bins=new Map();
+ for(let c of g.items){let k=Math.round(c.pos*10);bins.set(k,Math.max(bins.get(k)||0,c.score))}
+ let weighted=0,weight=0;for(let [k,v] of bins){weighted+=k/10*v;weight+=v}
+ let pos=weight?weighted/weight:g.pos,across=vertical?W:L;
+ if(pos<.45)pos=0;else if(across-pos<.45)pos=across;else pos=Math.round(pos*10)/10;
+ for(let r of runs)if(r.end-r.start>=Math.max(.7,minFt*.32)){
+ let along=vertical?L:W,s=r.start<.45?0:Math.round(r.start*10)/10,e=along-r.end<.45?along:Math.round(r.end*10)/10;
+ if(e>s)all.push({vertical,pos,start:s,end:e,open:[]});
+ }
+ }
+ }
+ const crosses=(a,b,tol)=>a.vertical!==b.vertical&&b.pos>=a.start-tol&&b.pos<=a.end+tol&&a.pos>=b.start-tol&&a.pos<=b.end+tol;
+ // Isolated lettering is usually disconnected from the wall network.
+ let keep=all.filter(a=>all.some(b=>crosses(a,b,.75)));
+ keep=keep.filter(a=>a.end-a.start>=minFt*.75||keep.filter(b=>crosses(a,b,.75)).length>=2);
+ for(let a of keep){
+ for(let b of keep)if(crosses(a,b,.85)){
+ if(Math.abs(a.start-b.pos)<.85)a.start=b.pos;
+ if(Math.abs(a.end-b.pos)<.85)a.end=b.pos;
+ }
+ }
+ if(suggest){
+ // Extend to nearby perpendicular intersections only as a reviewable gap.
+ for(let a of keep){
+ for(let end of ['start','end']){
+ let at=a[end],dir=end==='start'?-1:1,nearest=null,dist=4.5;
+ for(let b of keep){
+ if(a.vertical===b.vertical||a.pos<b.start-.5||a.pos>b.end+.5)continue;
+ let d=(b.pos-at)*dir;if(d>.5&&d<dist){dist=d;nearest=b.pos}
+ }
+ if(nearest!==null){
+ let lo=Math.min(at,nearest),hi=Math.max(at,nearest);
+ // Preserve the uncertain interval explicitly for review.
+ a.open.push({start:lo,end:hi,type:'door',suggested:true});a[end]=nearest;
+ }
+ }
+ }
+ for(let vertical of [false,true]){
+ let groups=new Map();
+ for(let a of keep.filter(a=>a.vertical===vertical)){let list=groups.get(a.pos)||[];list.push(a);groups.set(a.pos,list)}
+ for(let list of groups.values()){
+ list.sort((a,b)=>a.start-b.start);
+ for(let i=0;i<list.length-1;i++){
+ let a=list[i],b=list[i+1],gap=b.start-a.end;
+ if(gap<=0||gap>4.5)continue;
+ let start=a.start,end=Math.max(a.end,b.end);
+ a.open.push({start:a.end,end:b.start,type:'door',suggested:true},...b.open);
+ a.end=end;b.merged=true;list[i+1]=a;
+ }
+ }
+ }
+ }
+ return keep.filter(a=>!a.merged).map(a=>{
+ let len=a.end-a.start,open=a.open.map(o=>({t:((o.start+o.end)/2-a.start)/len,w:o.end-o.start,type:o.type,suggested:true}));
+ return a.vertical?{x:a.pos,z:a.start,X:a.pos,Z:a.end,open}:{x:a.start,z:a.pos,X:a.end,Z:a.pos,open};
+ }).filter(a=>Math.hypot(a.X-a.x,a.Z-a.z)>=minFt*.75);
+}
+
+function extractWalls(pix,w,h,W,L,mode,minFt,suggest){
+ let mask=makeInk(pix,w,h,mode),out=[];
+ for(let vertical of [false,true]){
+ let lines=houghLines(mask,w,h,vertical,.08),candidates=[],along=vertical?L:W,across=vertical?W:L,dim=vertical?h:w,other=vertical?w:h;
+ for(let line of lines)for(let [s,e] of line.runs){
+ let len=(e-s+1)/dim*along;if(len<Math.max(.7,minFt*.32))continue;
+ let mid=(s+e)/2,[px,py]=lineXY(line,mid),pos=(vertical?px/w:py/h)*across;
+ if(pos<-.1||pos>across+.1)continue;
+ // Measure support along the fitted line. Short text fragments have low coverage.
+ let hits=0;
+ for(let t=s;t<=e;t++){
+ let [x,y]=lineXY(line,t),ix=Math.round(x),iy=Math.round(y),yes=false;
+ for(let dy=-2;dy<=2&&!yes;dy++)for(let dx=-2;dx<=2;dx++){
+ let xx=ix+dx,yy=iy+dy;if(xx>=0&&yy>=0&&xx<w&&yy<h&&mask[yy*w+xx]){yes=true;break}
+ }
+ if(yes)hits++;
+ }
+ let density=hits/(e-s+1);if(density<.72)continue;
+ candidates.push({pos,start:s/dim*along,end:(e+1)/dim*along,score:len*density});
+ }
+ out.push(...candidates.map(c=>({...c,vertical})));
+ }
+ return tidyWalls(out,W,L,minFt,suggest);
+}
+
+
+function alignReference(){
+ if(!referenceImage||setupMode!=='reference')return;
+ try{
+ let im=referenceImage,scale=Math.min(1,900/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+ c.width=Math.max(1,Math.round(im.naturalWidth*scale));c.height=Math.max(1,Math.round(im.naturalHeight*scale));
+ let g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,c.width,c.height);
+ let p=autoFrame(g.getImageData(0,0,c.width,c.height).data,c.width,c.height,$('detectMode').value);
+ resetDetection();marking=false;cornerPoints=p||[];
+ $('cornerHint').textContent=p?'Plan outline found. Check the four corners before detecting walls.':'Outline uncertain. Mark the four plan corners manually.';
+ drawReference();
+ }catch(e){$('cornerHint').textContent='Auto alignment failed. Mark the four corners manually.'}
+}
+$('autoAlign').onclick=alignReference;
+$('rotateRef').onclick=()=>{
+ if(!referenceImage)return;
+ let c=document.createElement('canvas'),scale=Math.min(1,2000/Math.max(referenceImage.naturalWidth,referenceImage.naturalHeight));c.width=Math.round(referenceImage.naturalHeight*scale);c.height=Math.round(referenceImage.naturalWidth*scale);
+ let g=c.getContext('2d');g.translate(c.width,0);g.rotate(Math.PI/2);g.drawImage(referenceImage,0,0,c.height,c.width);
+ let im=new Image();im.onload=()=>{referenceImage=im;cornerPoints=[];marking=false;resetDetection();alignReference()};im.src=c.toDataURL('image/png');
+};
+function setupDims(){
+ let W=Number($('setupWidth').value),L=Number($('setupLength').value);
+ if(!Number.isFinite(W)||!Number.isFinite(L)||W<5||W>200||L<5||L>300)throw Error('Enter width 5–200 ft and length 5–300 ft.');
+ return [W,L];
+}
+$('detect').onclick=()=>{
+ try{
+ if(marking)throw Error('Finish marking all four corners first.');
+ let [W,L]=setupDims();if(!referenceImage)throw Error('Choose an image first.');
+ $('setupError').textContent='';rectified=rectify(referenceImage,corners(),W,L);
+ let g=rectified.getContext('2d'),pixels=g.getImageData(0,0,rectified.width,rectified.height).data;
+ detected=extractWalls(pixels,rectified.width,rectified.height,W,L,$('detectMode').value,num('minWall',3,1,50),$('suggestGaps').checked);
+ reviewSelected=-1;reviewStart=null;reviewPast=[];reviewFuture=[];refZoom=1;refPan=[0,0];reviewModeSet('select');
+ $('createProject').disabled=false;reviewUI();
+ }catch(e){$('setupError').textContent=e.message||'Detection failed.';resetDetection()}
+};
+$('createProject').onclick=()=>{
+ try{
+ let [W,L]=setupDims();
+ if(setupMode==='reference'&&(!detected||!rectified))throw Error('Detect walls and review the preview first.');
+ if(activeProject)snapshot();else{history=[];redoHistory=[]}
+ width=W;length=L;current=0;floors=[];let fl=makeFloor();fl.name='Ground floor';
+ if(setupMode==='reference'){
+ fl.walls=detected.map(v=>wall(v.x,v.z,v.X,v.Z,(v.open||[]).filter(o=>!o.suggested)));
+ fl.image=rectified.toDataURL('image/png');
+ }
+ floors=[fl];chosen=null;pending=null;invalidate();sync();setTab('plan');setView('2d');setTool(setupMode==='new'?'wall':'select');
+ enterEditor();notice(setupMode==='new'?'Blank design created. Draw your first wall.':'Reference converted. Review walls and add doors or windows.');
+ }catch(e){$('setupError').textContent=e.message||'Could not create design.'}
+};
+document.addEventListener('keydown',e=>{
+ if(!$('setupScreen').hidden){
+ if(e.key==='Escape'){$('cancelSetup').click();return}
+ let k=e.key.toLowerCase(),editing=e.target instanceof HTMLElement&&e.target.matches('input,textarea,select');
+ if(detected&&!editing&&(e.ctrlKey||e.metaKey)&&(k==='z'||k==='y')){e.preventDefault();if(k==='y'||e.shiftKey)reviewRedo();else reviewUndo()}
+ return;
+ }
+ if(!$('homeScreen').hidden)return;
+ let key=e.key.toLowerCase(),mod=e.ctrlKey||e.metaKey;
+ let editing=e.target instanceof HTMLElement&&(e.target.matches('input[type=text],input:not([type]),input[type=search],textarea,[contenteditable=true]'));
+ if(mod&&!e.altKey&&!editing&&((key==='z')||key==='y')){
+ e.preventDefault();if(key==='y'||e.shiftKey)redoEdit();else undoEdit();
+ }else if(e.key==='Escape'&&pending){pending=null;drawPlan()}
+});
+new ResizeObserver(()=>drawReference()).observe($('refPreview'));
+
+new ResizeObserver(()=>draw()).observe($('stage'));
+</script>
+</body></html>
